@@ -69,11 +69,21 @@ header .lg{display:flex;align-items:center;gap:9px}
 .sheet h3{margin-top:14px}.sheet iframe{width:100%;border:0;border-radius:12px;margin-top:10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips a{font-size:13px;font-weight:600;text-decoration:none;color:var(--acc);background:var(--soft);padding:8px 12px;border-radius:99px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Handa Fit Pro V2: explicit theme preference and refined update/install UI */
+:root[data-theme="light"]{color-scheme:light;--bg:#f4f6fa;--card:#fff;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--acc:#1d4ed8;--accT:#fff;--soft:#eef2ff;--ok:#15803d;--warn:#b45309;--bad:#b91c1c}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b1220;--card:#121a2b;--ink:#e8edf7;--mute:#93a1b8;--line:#232f47;--acc:#6ea0ff;--accT:#08122a;--soft:#17223a;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171}
+#updateNotice{display:none;position:fixed;z-index:50;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));max-width:520px;margin:auto;padding:14px 16px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.22)}
+#updateNotice.show{display:block;animation:noticeIn .22s ease-out}
+#updateNotice .row{align-items:center}
+@keyframes noticeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#updateNotice{animation:none}}
 </style>
 </head>
 <body>
-<header><div class="lg"><svg width="30" height="30" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#081a33"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#lg)"/><polygon fill="#fcc928" points="271.0,110.0 256.0,62.0 241.0,110.0"/><polygon fill="#fcc928" points="321.8,143.5 345.1,98.9 300.5,122.2"/><polygon fill="#fcc928" points="334.0,203.0 382.0,188.0 334.0,173.0"/><polygon fill="#fcc928" points="300.5,253.8 345.1,277.1 321.8,232.5"/><polygon fill="#fcc928" points="241.0,266.0 256.0,314.0 271.0,266.0"/><polygon fill="#fcc928" points="190.2,232.5 166.9,277.1 211.5,253.8"/><polygon fill="#fcc928" points="178.0,173.0 130.0,188.0 178.0,203.0"/><polygon fill="#fcc928" points="211.5,122.2 166.9,98.9 190.2,143.5"/><circle cx="256" cy="188" r="56" fill="#fcc928"/><polyline fill="none" stroke="#fcc928" stroke-width="20" stroke-linejoin="round" stroke-linecap="round" points="176,370 256,336 336,370"/><polyline fill="none" stroke="#ffffff" stroke-width="20" stroke-linejoin="round" stroke-linecap="round" points="176,402 256,368 336,402"/><polyline fill="none" stroke="#ce1126" stroke-width="20" stroke-linejoin="round" stroke-linecap="round" points="176,434 256,400 336,434"/></svg><b>Handa <i>Fit</i> Pro</b></div><div style="display:flex;align-items:center;gap:10px"><span id="hd"></span><button class="mbtn" onclick="mus()" aria-label="Open run music">Music</button></div></header>
+<header><div class="lg"><svg width="30" height="30" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#081a33"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#lg)"/><polygon fill="#fcc928" points="271.0,110.0 256.0,62.0 241.0,110.0"/><polygon fill="#fcc928" points="321.8,143.5 345.1,98.9 300.5,122.2"/><polygon fill="#fcc928" points="334.0,203.0 382.0,188.0 334.0,173.0"/><polygon fill="#fcc928" points="300.5,253.8 345.1,277.1 321.8,232.5"/><polygon fill="#fcc928" points="241.0,266.0 256.0,314.0 271.0,266.0"/><polygon fill="#fcc928" points="190.2,232.5 166.9,277.1 211.5,253.8"/><polygon fill="#fcc928" points="178.0,173.0 130.0,188.0 178.0,203.0"/><polygon fill="#fcc928" points="211.5,122.2 166.9,98.9 190.2,143.5"/><circle cx="256" cy="188" r="56" fill="#fcc928"/><polyline fill="none" stroke="#fcc928" stroke-width="20" stroke-linejoin="round" stroke-linecap="round" points="176,370 256,336 336,370"/><polyline fill="none" stroke="#ffffff" stroke-width="20" stroke-linejoin="round" stroke-linecap="round" points="176,402 256,368 336,402"/><polyline fill="none" stroke="#ce1126" stroke-width="20" stroke-linejoin="round" stroke-linecap="round" points="176,434 256,400 336,434"/></svg><b>Handa <i>Fit</i> Pro</b></div><div style="display:flex;align-items:center;gap:10px"><span id="hd"></span><button class="mbtn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle color theme">Theme</button><button class="mbtn" id="installBtn" onclick="installApp()" style="display:none">Install</button><button class="mbtn" onclick="mus()" aria-label="Open run music">Music</button></div></header>
 <div class="ban" id="ban" role="alert"></div>
+<div id="updateNotice" role="status" aria-live="polite"><div class="row"><div style="flex:1"><b>Update available</b><div class="mute" style="font-size:13px;margin-top:3px">A new version of Handa Fit Pro is ready.</div></div><button class="btn" onclick="applyUpdate()">Update now</button><button class="btn s" onclick="dismissUpdate()">Later</button></div></div>
 <main id="v"></main>
 <div class="sheet" id="mp" aria-hidden="true"><div class="row" style="align-items:center"><h3 style="margin:0">Run music</h3><button class="btn s" style="flex:0 0 auto" onclick="mus()">Close</button></div>
 <p class="mute" style="margin:6px 0 0">Music keeps playing while you switch tabs. Full songs play if you are logged in to Spotify in this browser. Otherwise you get 30-second previews.</p>
@@ -248,7 +258,8 @@ function mTools(){const b=S.body.slice(-1)[0];return`
  <div class="card"><h3>Pace calculator</h3><div class="form"><label>Distance (km)<input id="pk" type="number" step="0.01" value="3.2"></label><label>Time (mm:ss)<input id="pm" placeholder="18:30"></label></div><button class="btn s" onclick="pace()">Calculate</button><p id="po" class="mute"></p></div>
  <div class="card"><h3>Weight and BMI</h3><div class="form"><label>Height (cm)<input id="bh" type="number" value="${b?b.h:""}"></label><label>Weight (kg)<input id="bw" type="number" step="0.1"></label></div><button class="btn s" onclick="addBody()">Save</button>
  ${S.body.slice(-5).reverse().map(e=>{const m=e.w/((e.h/100)**2);return`<div class="item"><span>${e.date}: ${e.w} kg</span><span class="mute">BMI ${m.toFixed(1)} ${m<18.5?"(under)":m<25?"(normal)":"(over)"}</span></div>`}).join("")}</div>
- <div class="card"><h3>Backup</h3><button class="btn s" style="width:100%" onclick="exp()">Download backup</button><label style="margin-top:10px">Restore from backup<input type="file" accept=".json" onchange="imp(this)"></label></div>`}
+ <div class="card"><h3>Backup and export</h3><div class="row"><button class="btn s" style="flex:1" onclick="exp()">Download backup</button><button class="btn s" style="flex:1" onclick="exportCSV()">Export CSV</button></div><label style="margin-top:10px">Restore from backup<input type="file" accept=".json" onchange="imp(this)"></label><p class="mute" style="margin:8px 0 0">Keep a backup before changing phones or clearing browser data.</p></div>
+ <div class="card"><h3>App preferences</h3><p class="mute">Choose the appearance that is comfortable for your training sessions.</p><div class="row"><button class="btn s" onclick="setTheme('light')">Light mode</button><button class="btn s" onclick="setTheme('dark')">Dark mode</button><button class="btn s" onclick="setTheme('system')">System</button></div><p class="mute" style="margin:10px 0 0">Handa Fit Pro · Version 2.0.0</p></div>`}
 const VIEWS={today:vToday,run:vRun,plan:vPlan,log:vLog,prog:vProg,more:vMore};
 const IC={today:"M3 11l9-8 9 8M5 10v10h14V10",run:"M3 12h4l3-8 4 16 3-8h4",plan:"M4 6h16v14H4zM4 10h16M9 3v4M15 3v4",log:"M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01",prog:"M5 20V10M12 20V4M19 20v-7",more:"M5 12h.01M12 12h.01M19 12h.01"};
 const NAVS=[["today","Today"],["run","Run"],["plan","Plan"],["log","Log"],["prog","Stats"],["more","More"]];
@@ -292,7 +303,28 @@ function spLoad(u){const m=String(u).match(/open\.spotify\.com\/(?:intl-[a-z-]+\
 let bt=null,bc=null;
 function tick(){try{bc=bc||new AudioContext();const o=bc.createOscillator(),g=bc.createGain();o.connect(g);g.connect(bc.destination);o.frequency.value=1000;g.gain.setValueAtTime(.3,bc.currentTime);g.gain.exponentialRampToValueAtTime(.001,bc.currentTime+.06);o.start();o.stop(bc.currentTime+.07)}catch(e){}}
 function beat(on){clearInterval(bt);bt=null;if(on){bt=setInterval(tick,60000/+$("#bpm").value);tick()}$("#bb").textContent=on?"Stop beat":"Start beat"}
-try{if("serviceWorker"in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+/* ===== PWA V2: install prompt, theme and safe service-worker updates ===== */
+let deferredInstall=null,waitingWorker=null;
+function setTheme(mode){if(mode==="system"){localStorage.removeItem("handa-fit-theme");document.documentElement.removeAttribute("data-theme")}else{localStorage.setItem("handa-fit-theme",mode);document.documentElement.setAttribute("data-theme",mode)}const b=$("#themeBtn");if(b)b.textContent=mode==="dark"?"Dark":mode==="light"?"Light":"Theme"}
+function toggleTheme(){const cur=localStorage.getItem("handa-fit-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");setTheme(cur==="dark"?"light":"dark")}
+(function initTheme(){const t=localStorage.getItem("handa-fit-theme");if(t)document.documentElement.setAttribute("data-theme",t);if($("#themeBtn"))$("#themeBtn").textContent=t==="dark"?"Dark":t==="light"?"Light":"Theme"})()
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;const b=$("#installBtn");if(b)b.style.display="inline-flex"});
+async function installApp(){if(!deferredInstall){ban("Use your browser menu and choose Install app or Add to Home screen.");return}deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("#installBtn").style.display="none"}
+window.addEventListener("appinstalled",()=>{deferredInstall=null;const b=$("#installBtn");if(b)b.style.display="none";ban("Handa Fit Pro has been installed.")});
+function showUpdate(){const n=$("#updateNotice");if(n)n.classList.add("show")}
+function dismissUpdate(){const n=$("#updateNotice");if(n)n.classList.remove("show")}
+function applyUpdate(){if(waitingWorker)waitingWorker.postMessage({type:"SKIP_WAITING"});else if(navigator.serviceWorker?.controller)window.location.reload()}
+if("serviceWorker"in navigator&&location.protocol.indexOf("http")===0){
+ navigator.serviceWorker.register("./sw.js").then(reg=>{
+  if(reg.waiting&&navigator.serviceWorker.controller){waitingWorker=reg.waiting;showUpdate()}
+  reg.addEventListener("updatefound",()=>{const w=reg.installing;if(!w)return;w.addEventListener("statechange",()=>{if(w.state==="installed"&&navigator.serviceWorker.controller){waitingWorker=w;showUpdate()}})});
+  // Ask GitHub Pages for a fresh worker whenever the app is opened.
+  reg.update().catch(()=>{});
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")reg.update().catch(()=>{})});
+ }).catch(()=>{});
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!window.__handaReloading){window.__handaReloading=true;window.location.reload()}});
+}
+function exportCSV(){const rows=[["date","exercise","reps","distance_km","time_minutes","effort","notes"],...S.log.map(l=>[l.date,TYPES[l.type]||l.type,l.reps||0,l.km||0,l.min||0,l.rpe||"",l.note||""] )];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\\r\\n");dl(csv,"handa-fit-training-log.csv","text/csv;charset=utf-8");ban("Training log exported as CSV.")}
 go("today");loadWx();setInterval(loadWx,6e5);
 </script>
 </body>
