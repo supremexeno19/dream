@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b2a6f">
 <title>Handa Fit Pro | Fitness Test Trainer</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Handa Fit">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f4f6fa;--card:#fff;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--acc:#1d4ed8;--accT:#fff;--soft:#eef2ff;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--f:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
@@ -61,13 +62,29 @@ nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px
 nav button{flex:1;background:none;border:0;color:var(--mute);font:500 11px var(--f);padding:9px 0 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
 nav button.on{color:var(--acc)}
 nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+header .lg{display:flex;align-items:center;gap:9px}
+.mbtn{background:var(--soft);color:var(--acc);border:0;border-radius:99px;padding:7px 13px;font:600 13px var(--f);cursor:pointer}
+.sheet{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:15;background:var(--card);border:1px solid var(--line);border-radius:18px 18px 0 0;max-height:80vh;overflow:auto;padding:16px;box-shadow:0 -10px 30px rgba(0,0,0,.28);max-width:720px;margin:0 auto;transform:translateY(120%);transition:transform .25s}
+.sheet.open{transform:none}
+.sheet h3{margin-top:14px}.sheet iframe{width:100%;border:0;border-radius:12px;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips a{font-size:13px;font-weight:600;text-decoration:none;color:var(--acc);background:var(--soft);padding:8px 12px;border-radius:99px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><b>Handa <i>Fit</i> Pro</b><span id="hd"></span></header>
+<header><div class="lg"><svg width="30" height="30" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#081a33"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#lg)"/><polygon fill="#fcc928" points="271.0,110.0 256.0,62.0 241.0,110.0"/><polygon fill="#fcc928" points="321.8,143.5 345.1,98.9 300.5,122.2"/><polygon fill="#fcc928" points="334.0,203.0 382.0,188.0 334.0,173.0"/><polygon fill="#fcc928" points="300.5,253.8 345.1,277.1 321.8,232.5"/><polygon fill="#fcc928" points="241.0,266.0 256.0,314.0 271.0,266.0"/><polygon fill="#fcc928" points="190.2,232.5 166.9,277.1 211.5,253.8"/><polygon fill="#fcc928" points="178.0,173.0 130.0,188.0 178.0,203.0"/><polygon fill="#fcc928" points="211.5,122.2 166.9,98.9 190.2,143.5"/><circle cx="256" cy="188" r="56" fill="#fcc928"/><polyline fill="none" stroke="#fcc928" stroke-width="20" stroke-linejoin="round" stroke-linecap="round" points="176,370 256,336 336,370"/><polyline fill="none" stroke="#ffffff" stroke-width="20" stroke-linejoin="round" stroke-linecap="round" points="176,402 256,368 336,402"/><polyline fill="none" stroke="#ce1126" stroke-width="20" stroke-linejoin="round" stroke-linecap="round" points="176,434 256,400 336,434"/></svg><b>Handa <i>Fit</i> Pro</b></div><div style="display:flex;align-items:center;gap:10px"><span id="hd"></span><button class="mbtn" onclick="mus()" aria-label="Open run music">Music</button></div></header>
 <div class="ban" id="ban" role="alert"></div>
 <main id="v"></main>
+<div class="sheet" id="mp" aria-hidden="true"><div class="row" style="align-items:center"><h3 style="margin:0">Run music</h3><button class="btn s" style="flex:0 0 auto" onclick="mus()">Close</button></div>
+<p class="mute" style="margin:6px 0 0">Music keeps playing while you switch tabs. Full songs play if you are logged in to Spotify in this browser. Otherwise you get 30-second previews.</p>
+<h3>Spotify player</h3><div class="form" style="margin:8px 0"><label class="w">Paste any Spotify playlist, album, or song link<input id="sl" placeholder="https://open.spotify.com/playlist/..."></label></div>
+<div class="row"><button class="btn" onclick="spLoad($('#sl').value)">Load</button><button class="btn s" onclick="spLoad('https://open.spotify.com/playlist/37i9dQZF1DX76Wlfdnj7AP')">Beast Mode</button></div>
+<div id="pf"></div>
+<h3>Find fresh music on Spotify</h3><p class="mute" style="margin:0">These open Spotify with a search, so you always see the latest releases.</p>
+<div class="chips" id="sq"></div>
+<h3>Cadence beat</h3><p class="mute" style="margin:0 0 8px">A steady tick to match your steps. Many runners use 160 to 180 steps per minute. Find what feels natural.</p>
+<label>Steps per minute: <b id="bv">170</b><input id="bpm" type="range" min="120" max="200" value="170" oninput="$('#bv').textContent=this.value;if(bt)beat(1)"></label>
+<button class="btn" id="bb" style="width:100%;margin-top:10px" onclick="beat(!bt)">Start beat</button></div>
 <nav id="nav" aria-label="Sections"></nav>
 
 <script>
@@ -169,7 +186,7 @@ function vRun(){let h=`<h2>Run</h2>`;
  if(G.on)h+=`<div class="card hero"><div class="mute">GPS run in progress</div><div class="clock" id="gt">0:00</div><div class="metrics" style="grid-template-columns:1fr 1fr"><div style="background:rgba(255,255,255,.12);color:#cfe0ff"><b style="color:#fff" id="gd">0.00 km</b>Distance</div><div style="background:rgba(255,255,255,.12);color:#cfe0ff"><b style="color:#fff" id="gp">-</b>Pace / goal ${fmt(goalP)}</div></div><button class="btn w" style="width:100%" onclick="gStop()">Finish run</button></div>`;
  else if(G.done)h+=`<div class="card"><h3>Run complete</h3><p>${(G.d/1000).toFixed(2)} km in ${fmt(G.el)} (${fmt(G.el/(G.d/1000))} per km)</p><div class="row"><button class="btn" onclick="gSave()">Save to log</button><button class="btn s" onclick="G.done=0;go('run')">Discard</button></div></div>`;
  else h+=`<div class="card"><h3>GPS run tracker</h3><p class="mute">Tracks distance, time, and pace outdoors. Keep the screen on and allow location access. Goal pace for 3.2 km: ${fmt(goalP)} per km.</p><button class="btn" style="width:100%" onclick="gStart()">Start run</button></div>`;
- return h}
+ h+=`<div class="card"><h3>Run music</h3><p class="mute">Spotify player and a cadence beat, ready for your run.</p><button class="btn s" onclick="mus()">Open music</button></div>`;return h}
 /* GPS */
 let G={on:0,done:0};
 const hav=(a,b)=>{const r=Math.PI/180,x=(b.lat-a.lat)*r,y=(b.lon-a.lon)*r,q=Math.sin(x/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(y/2)**2;return 12742e3*Math.asin(Math.sqrt(q))};
@@ -265,6 +282,17 @@ function ics(){const d=dstr(new Date()).replace(/-/g,""),[h,m]=S.rt.split(":");
 function dl(t,n,ty){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:ty}));a.download=n;a.click()}
 function exp(){dl(JSON.stringify(S),"handa-fit-backup.json","application/json")}
 function imp(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{S=Object.assign({},DEF,JSON.parse(r.result));save();go("more");ban("Backup restored.")}catch(e){ban("That file could not be read.")}};r.readAsText(f)}
+/* ===== MUSIC ===== */
+const SQ=["New Music Friday","Pinoy running playlist","OPM workout","Top hits Philippines","Hip hop workout","EDM running","Rock workout","Motivation mix"];
+$("#sq").innerHTML=SQ.map(q=>`<a href="https://open.spotify.com/search/${encodeURIComponent(q)}" target="_blank" rel="noopener">${q}</a>`).join("");
+function mus(){const m=$("#mp"),o=!m.classList.contains("open");m.classList.toggle("open",o);m.setAttribute("aria-hidden",!o);if(o&&!$("#pf").innerHTML)spLoad(S.mus||"https://open.spotify.com/playlist/37i9dQZF1DX76Wlfdnj7AP")}
+function spLoad(u){const m=String(u).match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(playlist|album|track|artist|episode|show)\/([A-Za-z0-9]+)/)||String(u).match(/spotify:(playlist|album|track|artist|episode|show):([A-Za-z0-9]+)/);
+ if(!m){ban("That doesn’t look like a Spotify link. Copy it from Share, then Copy link, in Spotify.");return}
+ S.mus=u;save();$("#pf").innerHTML=`<iframe title="Spotify player" src="https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator" height="${m[1]==="track"?152:352}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`}
+let bt=null,bc=null;
+function tick(){try{bc=bc||new AudioContext();const o=bc.createOscillator(),g=bc.createGain();o.connect(g);g.connect(bc.destination);o.frequency.value=1000;g.gain.setValueAtTime(.3,bc.currentTime);g.gain.exponentialRampToValueAtTime(.001,bc.currentTime+.06);o.start();o.stop(bc.currentTime+.07)}catch(e){}}
+function beat(on){clearInterval(bt);bt=null;if(on){bt=setInterval(tick,60000/+$("#bpm").value);tick()}$("#bb").textContent=on?"Stop beat":"Start beat"}
+try{if("serviceWorker"in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 go("today");loadWx();setInterval(loadWx,6e5);
 </script>
 </body>
