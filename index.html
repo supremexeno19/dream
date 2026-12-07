@@ -3,249 +3,255 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#081a33">
-<title>Handa Fit | Physical Fitness Test Trainer</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0b2a6f">
+<title>Handa Fit Pro | Fitness Test Trainer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07111f;--nav:#081a33;--card:#0e1d33;--line:#22385a;--gold:#fcc928;--blue:#3b7bff;--red:#e0344a;--ok:#3ecf8e;--ink:#e9eef7;--mute:#9db0cb;
---disp:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--body:"Barlow","Segoe UI",Arial,sans-serif}
+:root{--bg:#f4f6fa;--card:#fff;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--acc:#1d4ed8;--accT:#fff;--soft:#eef2ff;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--f:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#121a2b;--ink:#e8edf7;--mute:#93a1b8;--line:#232f47;--acc:#6ea0ff;--accT:#08122a;--soft:#17223a;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-h1,h2,h3{font-family:var(--disp);margin:0;line-height:1.05}
-h2{font-size:2.1rem;font-weight:800;text-transform:uppercase;margin:6px 0 14px}
-h3{font-size:1.35rem;font-weight:800}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-header{position:sticky;top:0;z-index:10;background:var(--nav);border-bottom:4px solid var(--gold);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;justify-content:space-between;align-items:center}
-header b{font:800 26px var(--disp);letter-spacing:.07em}
-header span{font-size:14px;color:var(--mute)}
-main{max-width:720px;margin:0 auto;padding:14px 16px}
-.card{background:var(--card);border:1px solid var(--line);padding:16px;margin-bottom:14px;border-left:5px solid var(--blue)}
-.card.g{border-left-color:var(--gold)}.card.o{border-left-color:var(--ok)}.card.r{border-left-color:var(--red)}
-.mute{color:var(--mute);font-size:14px}
-.big{font:800 3rem var(--disp);color:var(--gold);line-height:1}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.row>*{flex:1}
-.btn{border:0;cursor:pointer;background:var(--gold);color:#101820;font:800 17px var(--disp);letter-spacing:.05em;text-transform:uppercase;padding:12px 18px;min-height:46px}
-.btn.s{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
-.btn.ok{background:var(--ok)}.btn.d{background:var(--red);color:#fff}
-label{display:block;font-size:13px;color:var(--mute);font-weight:600}
-input,select,textarea{width:100%;margin-top:4px;padding:11px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line)}
-.form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-.form .w{grid-column:1/-1}
-.bar{height:12px;background:var(--line);margin:6px 0 12px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--ok))}
-.item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.item button{background:none;border:0;color:var(--red);cursor:pointer;font-size:14px}
-.day{padding:12px 0;border-bottom:1px solid var(--line)}.day.t{background:rgba(252,201,40,.08);margin:0 -16px;padding:12px 16px;border-left:5px solid var(--gold)}
-.day b{font:800 1.25rem var(--disp);color:var(--gold)}
-.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
-.tabs button{flex:1;font:800 16px var(--disp);letter-spacing:.04em;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.tabs button.on{background:var(--blue);border-color:var(--blue)}
-details{background:var(--card);border:1px solid var(--line);margin-bottom:8px;padding:12px 16px}
-summary{cursor:pointer;font:800 1.2rem var(--disp)}
-details p{margin:8px 0 0;color:var(--mute)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.stats div{background:var(--card);border:1px solid var(--line);padding:10px;text-align:center}
-.stats b{display:block;font:800 1.9rem var(--disp);color:var(--gold)}
-.tap{width:100%;height:170px;font:800 4.5rem var(--disp);background:var(--blue);color:#fff;border:0;cursor:pointer;touch-action:manipulation;user-select:none}
-.ban{background:var(--gold);color:#101820;padding:12px 16px;font-weight:600;display:none;margin-bottom:12px}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--nav);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:10}
-nav button{flex:1;background:none;border:0;color:var(--mute);font:800 15px var(--disp);letter-spacing:.04em;padding:16px 2px 14px;cursor:pointer;border-top:4px solid transparent}
-nav button.on{color:var(--gold);border-top-color:var(--gold)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--f);padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+h1,h2,h3{margin:0;line-height:1.2}
+h2{font-size:1.5rem;font-weight:700;margin:4px 0 14px}
+h3{font-size:1.05rem;font-weight:600;margin-bottom:6px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top)) 18px 12px;display:flex;justify-content:space-between;align-items:center}
+header b{font-size:17px;font-weight:700;letter-spacing:-.01em}
+header b i{font-style:normal;color:var(--acc)}
+header span{font-size:13px;color:var(--mute)}
+main{max-width:720px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.hero{background:linear-gradient(135deg,#0b2a6f,#1d4ed8);color:#fff;border:0}
+.hero p{margin:6px 0 12px;color:#dbe6ff}
+.mute{color:var(--mute);font-size:13px}.hero .mute{color:#b9ccf5}
+.btn{border:0;cursor:pointer;background:var(--acc);color:var(--accT);font:600 15px var(--f);padding:11px 18px;border-radius:10px;min-height:44px}
+.btn.s{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.w{background:#fff;color:#0b2a6f}.btn.d{background:var(--bad);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+label{display:block;font-size:12.5px;color:var(--mute);font-weight:500}
+input,select{width:100%;margin-top:4px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.form .w{grid-column:1/-1}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:5px 0 12px}.bar i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;font-size:12.5px;color:var(--mute)}
+.stats b{display:block;font-size:1.6rem;font-weight:700;color:var(--ink)}
+.item{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.item button{background:none;border:0;color:var(--bad);cursor:pointer;font:inherit;font-size:13px}
+.seg{display:flex;background:var(--line);border-radius:11px;padding:3px;margin-bottom:14px;gap:3px}
+.seg button{flex:1;border:0;background:none;color:var(--mute);font:600 14px var(--f);padding:9px 4px;border-radius:9px;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.day{padding:12px 14px;border-radius:12px;margin-bottom:6px}.day.t{background:var(--soft);box-shadow:inset 3px 0 0 var(--acc)}
+.day b{display:block;font-weight:600}.day span{color:var(--mute);font-size:14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0;color:var(--mute)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.metrics div{background:var(--bg);border-radius:10px;padding:10px;font-size:12px;color:var(--mute)}.metrics b{display:block;font-size:1.1rem;color:var(--ink);font-weight:600}
+.score{font-size:2.6rem;font-weight:700;line-height:1}
+.hrs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.hr{min-width:64px;text-align:center;padding:10px 6px;border:1px solid var(--line);border-radius:12px;font-size:12.5px;color:var(--mute)}
+.hr b{display:block;color:var(--ink);font-size:15px;font-weight:600}
+.hr u{display:block;height:4px;border-radius:3px;margin-top:6px;text-decoration:none}
+.good{color:var(--ok)}.mid{color:var(--warn)}.low{color:var(--bad)}
+.bg-good{background:var(--ok)}.bg-mid{background:var(--warn)}.bg-low{background:var(--bad)}
+.tap{width:100%;height:150px;font:700 4rem var(--f);background:var(--acc);color:var(--accT);border:0;border-radius:16px;cursor:pointer;touch-action:manipulation;user-select:none}
+.tap:disabled{opacity:.45}
+.clock{font-size:3rem;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;margin:6px 0}
+.ban{position:fixed;left:12px;right:12px;top:calc(62px + env(safe-area-inset-top));z-index:20;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;display:none;max-width:696px;margin:0 auto}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:10}
+nav button{flex:1;background:none;border:0;color:var(--mute);font:500 11px var(--f);padding:9px 0 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button.on{color:var(--acc)}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><b>HANDA FIT</b><span id="hd"></span></header>
-<main><div class="ban" id="ban" role="alert"></div><div id="v"></div></main>
-<nav aria-label="Sections" id="nav"></nav>
+<header><b>Handa <i>Fit</i> Pro</b><span id="hd"></span></header>
+<div class="ban" id="ban" role="alert"></div>
+<main id="v"></main>
+<nav id="nav" aria-label="Sections"></nav>
 
 <script>
 /* ===== EDITABLE CONTENT ===== */
-const WARM="Warm-up (8 min): 2 min easy jog, arm circles, leg swings, 10 bodyweight squats, 10 scap push-ups. Cool-down (5 min): slow walk, then stretch calves, hips, chest, and hamstrings for 30 seconds each.";
+const WARM="Warm-up (8 min): 2 min easy jog, arm circles, leg swings, 10 squats, 10 scap push-ups. Cool-down (5 min): slow walk, then stretch calves, hips, chest, and hamstrings, 30 seconds each.";
 const PLAN=[
-/* Phase 1: Base, weeks 1-4 */
-[["Run + core","20 to 25 min easy run (you can talk while running). Then 3 x 15 sit-ups, plank 3 x 30 sec."],
-["Push-ups","4 sets of push-ups at about 50% of your max, rest 90 sec. Then 3 x 10 chair dips."],
-["Rest","Easy 20 min walk and stretching. Sleep early."],
-["Intervals","Jog 5 min, then 6 x (1 min hard, 2 min easy jog). Finish with 3 x 15 squats."],
-["Push-ups + core","Push-up ladder: 3-4-5-6-5-4-3 reps, 60 sec rest between rungs. Then 4 x 12 sit-ups, 3 x 12 leg raises."],
-["Long easy run","30 to 35 min or about 3 km at a conversation pace."],
-["Rest","Full rest. Eat well, hydrate, and mark your weekly progress."]],
-/* Phase 2: Build, weeks 5-8 */
-[["Tempo run","5 min jog, 12 min steady hard-but-controlled, 5 min jog. Then 4 x 20 sit-ups."],
-["Push-ups","5 sets at 60% of your max, rest 75 sec. Then 3 x 10 diamond or incline push-ups."],
-["Active recovery","20 to 30 min walk or bike, plus mobility work."],
-["Intervals","Jog 5 min, then 6 x 400 m at target 3.2 km pace, 90 sec walk between. Cool down."],
-["Push-ups + core","Max push-ups in 1 min (log it), rest 5 min, max sit-ups in 1 min (log it). Then plank 3 x 45 sec."],
-["Long run","4 to 5 km easy. Practice relaxed breathing and steady pace."],
-["Rest","Full rest. Stretch and review your log."]],
-/* Phase 3: Peak, weeks 9-12 */
-[["Race pace","Warm up, then 2 x 1.6 km at goal pace with 3 min walk between. Cool down."],
-["Push-ups","Test pacing practice: 3 rounds of 1 min push-ups at steady rhythm, 3 min rest. Log your best."],
-["Active recovery","20 min easy walk, stretch, foam roll if you can."],
-["Sprint + speed","Warm up, then 6 x 100 m fast with full walk back recovery. Then 3 x 20 sit-ups."],
-["Full test simulation","Do the full test in order: push-ups, sit-ups, then a 3.2 km run. Log all three."],
-["Easy shake-out","20 min easy jog and mobility. Keep it light."],
-["Rest","Full rest. Prepare documents, uniform, and food for the test day."]]];
+[["Run + core","20 to 25 min easy run (you can talk while running). Then 3 x 15 sit-ups, plank 3 x 30 sec."],["Push-ups","4 sets at about 50% of your max, rest 90 sec. Then 3 x 10 chair dips."],["Rest","Easy 20 min walk and stretching. Sleep early."],["Intervals run","Jog 5 min, then 6 x (1 min hard, 2 min easy jog). Finish with 3 x 15 squats."],["Push-ups + core","Push-up ladder: 3-4-5-6-5-4-3 reps, 60 sec rest. Then 4 x 12 sit-ups, 3 x 12 leg raises."],["Long easy run","30 to 35 min or about 3 km at a conversation pace."],["Rest","Full rest. Eat well and hydrate."]],
+[["Tempo run","5 min jog, 12 min steady hard-but-controlled, 5 min jog. Then 4 x 20 sit-ups."],["Push-ups","5 sets at 60% of your max, rest 75 sec. Then 3 x 10 diamond or incline push-ups."],["Active recovery","20 to 30 min walk or bike, plus mobility work."],["Intervals run","Jog 5 min, then 6 x 400 m at target 3.2 km pace, 90 sec walk between."],["Push-ups + core","Max push-ups in 1 min (log it), rest 5 min, max sit-ups in 1 min (log it). Then plank 3 x 45 sec."],["Long run","4 to 5 km easy. Practice relaxed breathing and steady pace."],["Rest","Full rest. Stretch and review your log."]],
+[["Race pace run","Warm up, then 2 x 1.6 km at goal pace with 3 min walk between."],["Push-ups","3 rounds of 1 min push-ups at a steady rhythm, 3 min rest. Log your best."],["Active recovery","20 min easy walk, stretch, foam roll if you can."],["Sprint + speed run","Warm up, then 6 x 100 m fast with a full walk back. Then 3 x 20 sit-ups."],["Full test simulation","Do the full test in order: push-ups, sit-ups, then a 3.2 km run. Log all three."],["Easy shake-out run","20 min easy jog and mobility. Keep it light."],["Rest","Full rest. Prepare documents, uniform, and food for test day."]]];
 const PHASES=["Base","Build","Peak"];
 const TIPS=[
-["Push-ups","Quality beats junk reps. Keep a straight line from head to heels, lower until you meet the standard your agency uses, and lock out your elbows every rep. Train exactly how the test will judge you."],
-["Push-ups","Use submax practice. Do many easy sets across the day at about 50% of your max, and never go to failure. This builds skill and volume without wrecking you."],
+["Push-ups","Quality beats junk reps. Keep a straight line from head to heels, lower until you meet your agency’s standard, and lock out your elbows every rep. Train the way the test will judge you."],
+["Push-ups","Use submax practice. Do many easy sets across the day at about 50% of your max and never go to failure. It builds skill and volume without wrecking you."],
 ["Push-ups","Pace the test minute. Do not burn your reps in the first 20 seconds. Smooth, steady reps with short pauses beat an all-out start that collapses."],
-["Sit-ups","Anchor your feet, keep your hands as the standard requires, exhale on the way up, and control the way down. Do not yank your neck. Add planks and leg raises twice a week for a stronger core."],
-["Running","Run about 80% of your sessions easy, 20% hard. Easy means you can speak in sentences. This is how you build an engine without getting hurt."],
-["Running","Raise weekly distance by no more than 10%. If shins or knees hurt, cut volume for a few days and rest. Pain that changes your gait means stop."],
-["Running","On the 3.2 km, do not go out faster than goal pace. Run the first km controlled, hold the middle, and use whatever is left in the last 800 m."],
-["Progress","Progressive overload wins. Add 1 to 2 reps or about 10 seconds of speed per week. Small steps every week become big gains in 12 weeks."],
-["Recovery","Sleep 7 to 9 hours. Muscles grow and the nervous system adapts while you sleep. Rest days are part of the plan, not a break from it."],
-["Nutrition","Eat protein every meal: itlog, manok, isda, tokwa, or beans. Rice and root crops fuel your training. Do not crash diet while training; you will lose strength and speed."],
-["Hydration","Drink water through the day, not only during workouts. Pale yellow urine is a good sign. Aim for about 8 glasses and more on hot days."],
-["Test day","Eat a light meal 2 to 3 hours before. Arrive early, warm up for 8 to 10 minutes, and follow instructions exactly. Do not try new food or new shoes that day."],
-["Mindset","Practice the full test once a week during the Peak phase so nothing feels new on the real day. Calm, familiar routines lower nerves."],
+["Sit-ups","Anchor your feet, place your hands as the standard requires, exhale on the way up, and control the way down. Do not yank your neck. Add planks and leg raises twice a week."],
+["Running","Run about 80% of your sessions easy and 20% hard. Easy means you can speak in sentences. This builds your engine without getting you hurt."],
+["Running","Raise weekly distance by no more than 10%. If shins or knees hurt, cut volume and rest. Pain that changes how you run means stop."],
+["Running","On the 3.2 km, do not start faster than goal pace. Run the first km controlled, hold the middle, and use what is left in the last 800 m."],
+["Hot weather","In the Philippine heat, run early morning or after sunset. Drink water before and after, wear light clothes and a cap, and slow your pace when it feels hotter than usual."],
+["Progress","Add 1 to 2 reps or about 10 seconds of speed per week. Small steps every week become big gains in 12 weeks."],
+["Recovery","Sleep 7 to 9 hours. Your body adapts while you sleep. Rest days are part of the plan, not a break from it."],
+["Nutrition","Eat protein at every meal: itlog, manok, isda, tokwa, or beans. Rice and root crops fuel training. Do not crash diet; you will lose strength and speed."],
+["Test day","Eat a light meal 2 to 3 hours before. Arrive early, warm up for 8 to 10 minutes, and follow instructions exactly. No new food or new shoes that day."],
 ["Safety","See a doctor before hard training. Stop and get help for chest pain, fainting, or breathlessness that is not normal. Never train through sharp pain."]];
-const CHECK=["Valid ID and application papers","Comfortable running shoes and sports clothes","Water bottle and a light snack for after","Slept at least 7 hours the night before","Light meal 2 to 3 hours before the test","Warm up for 8 to 10 minutes","Know your agency’s exact standards and scoring"];
-/* ===== APP ===== */
-const K="handa-fit-v1",DEF={log:[],body:[],phase:0,g:{pu:40,su:45,run:18},rt:"05:30",rOn:false,done:{},water:{},last:""};
+const CHECK=["Valid ID and application papers","Comfortable running shoes and sports clothes","Water bottle and a light snack for after","Slept at least 7 hours","Light meal 2 to 3 hours before","Warm up for 8 to 10 minutes","Know your agency’s exact standards and scoring"];
+const BADGES=[
+["First step","Log your first workout",s=>s.log.length>=1],["10 sessions","Log 10 workouts",s=>s.log.length>=10],["25 sessions","Log 25 workouts",s=>s.log.length>=25],
+["3-day streak","Train 3 days in a row",s=>streak()>=3],["7-day streak","Train 7 days in a row",s=>streak()>=7],["14-day streak","Train 14 days in a row",s=>streak()>=14],
+["30 push-ups","Reach 30 in one minute",s=>best("pu")>=30],["50 push-ups","Reach 50 in one minute",s=>best("pu")>=50],["40 sit-ups","Reach 40 in one minute",s=>best("su")>=40],
+["10 km club","Run 10 km in total",s=>km()>=10],["50 km club","Run 50 km in total",s=>km()>=50],
+["Goal pace","Hit your 3.2 km goal pace",s=>bestRun()>0&&bestRun()<=s.g.run],["Test ready","Reach all three goals",s=>best("pu")>=s.g.pu&&best("su")>=s.g.su&&bestRun()>0&&bestRun()<=s.g.run]];
+/* ===== STATE ===== */
+const K="handa-fit-pro",DEF={log:[],body:[],phase:0,g:{pu:40,su:45,run:18},rt:"05:30",rOn:false,done:{},water:{},last:"",exam:"",loc:{lat:6.5035,lon:124.8469,name:"Koronadal City"}};
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){S=Object.assign({},DEF)}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
-const $=s=>document.querySelector(s);
-const pad=n=>String(n).padStart(2,"0");
-const dstr=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
-const today=()=>dstr(new Date());
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,"0");
+const dstr=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()),today=()=>dstr(new Date());
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt=m=>{if(!isFinite(m)||m<=0)return"-";const s=Math.round(m*60);return Math.floor(s/60)+":"+pad(s%60)};
 const TYPES={pu:"Push-ups",su:"Sit-ups",run:"Run",str:"Strength / circuit",mob:"Mobility / recovery"};
 const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-let view="today",met="pu",tm=null;
-
-function streak(){
- const set=new Set(S.log.map(l=>l.date).concat(Object.keys(S.done)));
- let d=new Date(),n=0;if(!set.has(dstr(d)))d.setDate(d.getDate()-1);
- while(set.has(dstr(d))){n++;d.setDate(d.getDate()-1)}return n;
-}
+let view="today",met="pu",mo="coach",tm=null,it=null;
+function streak(){const set=new Set(S.log.map(l=>l.date).concat(Object.keys(S.done)));let d=new Date(),n=0;if(!set.has(dstr(d)))d.setDate(d.getDate()-1);while(set.has(dstr(d))){n++;d.setDate(d.getDate()-1)}return n}
 const best=t=>Math.max(0,...S.log.filter(l=>l.type===t&&l.reps).map(l=>+l.reps));
+const km=()=>S.log.filter(l=>l.type==="run").reduce((a,l)=>a+(+l.km||0),0);
 function bestRun(){const r=S.log.filter(l=>l.type==="run"&&l.km>=1&&l.min>0).map(l=>l.min/l.km*3.2);return r.length?Math.min(...r):0}
 const pct=(a,b)=>Math.max(0,Math.min(100,Math.round(a/b*100)));
-function bar(l,v,p,txt){return`<div><div class="row"><span>${l}</span><span class="mute" style="text-align:right">${txt}</span></div><div class="bar"><i style="width:${p}%"></i></div></div>`}
+const bar=(l,p,t)=>`<div class="row" style="font-size:14px"><span>${l}</span><span class="mute" style="text-align:right">${t}</span></div><div class="bar"><i style="width:${p}%"></i></div>`;
 
-function vToday(){
- const h=new Date().getHours(),dw=new Date().getDay(),pl=PLAN[S.phase][(dw+6)%7],td=today(),dn=!!S.done[td];
- const w=S.water[td]||0,br=bestRun(),tip=TIPS[Math.floor(Date.now()/864e5)%TIPS.length];
- return`<h2>${h<12?"Good morning":h<18?"Good afternoon":"Good evening"}, recruit</h2>
- <div class="stats"><div><b>${streak()}</b>day streak</div><div><b>${S.log.length}</b>sessions</div><div><b>${S.log.filter(l=>l.date>=dstr(new Date(Date.now()-6*864e5))).length}</b>this week</div></div>
- <div class="card g"><div class="mute">${DAYS[dw]} · ${PHASES[S.phase]} phase</div><h3>${pl[0]}</h3><p>${pl[1]}</p><p class="mute">${WARM}</p>
- <button class="btn ${dn?"s":"ok"}" onclick="tog()">${dn?"Done today. Tap to undo":"Mark today’s session done"}</button></div>
- <div class="card"><h3>Test readiness</h3><p class="mute">Based on your best logged results against your goals. Set goals from your agency’s passing standard.</p>
- ${bar("Push-ups (1 min)",0,pct(best("pu"),S.g.pu),best("pu")+" / "+S.g.pu)}
- ${bar("Sit-ups (1 min)",0,pct(best("su"),S.g.su),best("su")+" / "+S.g.su)}
- ${bar("3.2 km run",0,br?pct(S.g.run,br):0,(br?fmt(br):"no run yet")+" / goal "+S.g.run+":00")}
+/* ===== WEATHER ===== */
+let W={d:null,err:"",busy:false};
+const WX=c=>c===0?["Clear","☀️"]:c<3?["Partly cloudy","⛅"]:c===3?["Overcast","☁️"]:c<50?["Foggy","🌫️"]:c<60?["Drizzle","🌦️"]:c<70?["Rain","🌧️"]:c<80?["Snow","❄️"]:c<90?["Showers","🌦️"]:["Thunderstorm","⛈️"];
+const hl=t=>{const h=+t.slice(11,13);return(h%12||12)+(h<12?" AM":" PM")};
+function score(c){let p=0;if(c.t>26)p+=(c.t-26)*4;if(c.t<18)p+=(18-c.t)*2;if(c.h>70)p+=(c.h-70)*.4;p+=c.pop*.5;if(c.wind>25)p+=(c.wind-25)*.8;if(c.uv>5)p+=(c.uv-5)*4;if(c.aqi>100)p+=(c.aqi-100)*.3;if(c.code>=95)p+=40;return Math.max(0,Math.round(100-p))}
+const grade=s=>s>=75?["Great for a run","good"]:s>=55?["Good for a run","good"]:s>=35?["Run with caution","mid"]:["Not ideal outside","low"];
+function advice(c){const a=[];if(c.code>=95)a.push("Thunderstorm risk. Do not run outside.");else if(c.pop>=50||(c.code>=51&&c.code<=82))a.push("Rain is likely. Wait it out or train indoors.");
+ if(c.t>=36)a.push("Dangerous heat. Train indoors or after sunset.");else if(c.t>=32)a.push("Hot. Slow your pace, shorten the run, and drink water before and after.");
+ if(c.uv>=8)a.push("Very high UV. Avoid 10 AM to 3 PM and wear a cap and sunscreen.");else if(c.uv>=6)a.push("High UV. Wear a cap and sunscreen.");
+ if(c.aqi>=100)a.push("Air quality is poor. Consider an indoor session.");if(c.h>=85)a.push("Very humid. Expect to feel heavier and slow down a little.");
+ if(!a.length)a.push("Conditions look good. Warm up properly and enjoy your run.");return a}
+async function loadWx(){if(W.busy)return;W.busy=true;const{lat,lon}=S.loc;
+ try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,precipitation&hourly=apparent_temperature,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m,uv_index&daily=sunrise,sunset&timezone=auto&forecast_days=2`);
+  if(!r.ok)throw 0;const j=await r.json();let aqi=0;
+  try{const a=await(await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi`)).json();aqi=a.current.us_aqi||0}catch(e){}
+  const H=j.hourly,i0=Math.max(0,H.time.findIndex(t=>t>=j.current.time.slice(0,13)));
+  const hrs=[];for(let i=i0;i<Math.min(i0+24,H.time.length);i++){const c={time:H.time[i],t:H.apparent_temperature[i],h:H.relative_humidity_2m[i],pop:H.precipitation_probability[i]||0,wind:H.wind_speed_10m[i],uv:H.uv_index[i]||0,code:H.weather_code[i],aqi};c.s=score(c);hrs.push(c)}
+  const C=j.current,cur={time:C.time,t:C.apparent_temperature,real:C.temperature_2m,h:C.relative_humidity_2m,wind:C.wind_speed_10m,code:C.weather_code,pop:hrs[0]?hrs[0].pop:0,uv:hrs[0]?hrs[0].uv:0,aqi};cur.s=score(cur);
+  const bestH=hrs.filter(c=>{const h=+c.time.slice(11,13);return h>=4&&h<=21}).sort((a,b)=>b.s-a.s).slice(0,3);
+  W.d={cur,hrs,bestH,sr:j.daily.sunrise[0],ss:j.daily.sunset[0],at:new Date()};W.err=""}catch(e){W.err="Can’t reach the weather service. Check your connection."}
+ W.busy=false;if(view==="today"||view==="run")go(view,1)}
+function useLoc(){if(!navigator.geolocation){ban("Location isn’t available in this browser.");return}
+ navigator.geolocation.getCurrentPosition(p=>{S.loc={lat:+p.coords.latitude.toFixed(4),lon:+p.coords.longitude.toFixed(4),name:"Your location"};save();W.d=null;loadWx();go(view,1)},()=>ban("Location was blocked. Allow it in your browser settings."),{timeout:10000})}
+function wxMini(){if(!W.d)return`<div class="card"><h3>Running conditions</h3><p class="mute">${W.err||"Checking the weather…"}</p>${W.err?`<button class="btn s" onclick="loadWx()">Try again</button>`:""}</div>`;
+ const c=W.d.cur,g=grade(c.s),b=W.d.bestH[0];return`<div class="card" onclick="go('run')" style="cursor:pointer"><div class="row" style="align-items:center"><div><div class="mute">Running conditions · ${esc(S.loc.name)}</div><div class="score ${g[1]}">${c.s}<span style="font-size:1rem;font-weight:600"> ${g[0]}</span></div></div><div style="text-align:right;flex:0 0 auto"><div style="font-size:2rem">${WX(c.code)[1]}</div><div class="mute">Feels ${Math.round(c.t)}°C</div></div></div>${b?`<p class="mute" style="margin:8px 0 0">Best time soon: ${hl(b.time)} (score ${b.s})</p>`:""}</div>`}
+function vRun(){let h=`<h2>Run</h2>`;
+ if(!W.d)h+=`<div class="card"><p class="mute">${W.err||"Checking the weather…"}</p>${W.err?`<button class="btn s" onclick="loadWx()">Try again</button>`:""}</div>`;
+ else{const d=W.d,c=d.cur,g=grade(c.s),w=WX(c.code),ad=advice(c);
+  h+=`<div class="card"><div class="row" style="align-items:center"><div><div class="mute">${esc(S.loc.name)} · updated ${pad(d.at.getHours())}:${pad(d.at.getMinutes())}</div><div style="font-size:2.4rem;font-weight:700">${Math.round(c.real)}°C <span style="font-size:1.8rem">${w[1]}</span></div><div class="mute">${w[0]} · feels like ${Math.round(c.t)}°C</div></div><div style="text-align:right;flex:0 0 auto"><div class="score ${g[1]}">${c.s}</div><div class="${g[1]}" style="font-weight:600">${g[0]}</div></div></div>
+  <div class="metrics"><div><b>${c.h}%</b>Humidity</div><div><b>${Math.round(c.wind)} km/h</b>Wind</div><div><b>${c.pop}%</b>Rain chance</div><div><b>${c.uv.toFixed(1)}</b>UV index</div><div><b>${c.aqi||"-"}</b>Air quality</div><div><b>${hl(d.sr)}/${hl(d.ss)}</b>Sunrise/set</div></div>
+  ${ad.map(a=>`<div class="item"><span>${a}</span></div>`).join("")}</div>
+  <div class="card"><h3>Best times to run</h3><div class="row">${d.bestH.map((b,i)=>`<div class="card" style="margin:0;text-align:center"><b>${hl(b.time)}</b><div class="${grade(b.s)[1]}" style="font-weight:700;font-size:1.4rem">${b.s}</div><div class="mute">${Math.round(b.t)}°C feels</div></div>`).join("")}</div></div>
+  <div class="card"><h3>Next 12 hours</h3><div class="hrs">${d.hrs.slice(0,12).map(x=>`<div class="hr">${hl(x.time)}<b>${WX(x.code)[1]} ${Math.round(x.t)}°</b>${x.pop}% rain<u class="bg-${grade(x.s)[1]}"></u></div>`).join("")}</div><p class="mute" style="margin:6px 0 0">Bar color shows how good the hour is for running.</p></div>`}
+ h+=`<div class="row" style="margin-bottom:12px"><button class="btn s" onclick="loadWx()">Refresh weather</button><button class="btn s" onclick="useLoc()">Use my location</button></div>`;
+ const goalP=S.g.run/3.2;
+ if(G.on)h+=`<div class="card hero"><div class="mute">GPS run in progress</div><div class="clock" id="gt">0:00</div><div class="metrics" style="grid-template-columns:1fr 1fr"><div style="background:rgba(255,255,255,.12);color:#cfe0ff"><b style="color:#fff" id="gd">0.00 km</b>Distance</div><div style="background:rgba(255,255,255,.12);color:#cfe0ff"><b style="color:#fff" id="gp">-</b>Pace / goal ${fmt(goalP)}</div></div><button class="btn w" style="width:100%" onclick="gStop()">Finish run</button></div>`;
+ else if(G.done)h+=`<div class="card"><h3>Run complete</h3><p>${(G.d/1000).toFixed(2)} km in ${fmt(G.el)} (${fmt(G.el/(G.d/1000))} per km)</p><div class="row"><button class="btn" onclick="gSave()">Save to log</button><button class="btn s" onclick="G.done=0;go('run')">Discard</button></div></div>`;
+ else h+=`<div class="card"><h3>GPS run tracker</h3><p class="mute">Tracks distance, time, and pace outdoors. Keep the screen on and allow location access. Goal pace for 3.2 km: ${fmt(goalP)} per km.</p><button class="btn" style="width:100%" onclick="gStart()">Start run</button></div>`;
+ return h}
+/* GPS */
+let G={on:0,done:0};
+const hav=(a,b)=>{const r=Math.PI/180,x=(b.lat-a.lat)*r,y=(b.lon-a.lon)*r,q=Math.sin(x/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(y/2)**2;return 12742e3*Math.asin(Math.sqrt(q))};
+function gStart(){if(!navigator.geolocation){ban("GPS isn’t available in this browser.");return}
+ G={on:1,done:0,t0:Date.now(),d:0,last:null};
+ G.id=navigator.geolocation.watchPosition(p=>{if(p.coords.accuracy>35)return;const n={lat:p.coords.latitude,lon:p.coords.longitude,t:p.timestamp};if(G.last){const d=hav(G.last,n),dt=(n.t-G.last.t)/1000;if(d<4||dt<=0||d/dt>12)return;G.d+=d}G.last=n},e=>ban("GPS problem: "+e.message),{enableHighAccuracy:true,maximumAge:0});
+ try{navigator.wakeLock.request("screen").then(w=>G.wl=w).catch(()=>{})}catch(e){}go("run")}
+function gStop(){navigator.geolocation.clearWatch(G.id);G.on=0;G.done=1;G.el=(Date.now()-G.t0)/60000;try{G.wl&&G.wl.release()}catch(e){}go("run")}
+function gSave(){if(G.d<50){ban("That run was too short to save.");G.done=0;go("run");return}S.log.push({id:Date.now(),date:today(),type:"run",reps:0,km:+(G.d/1000).toFixed(2),min:+G.el.toFixed(1),rpe:7,note:"GPS run"});G.done=0;save();go("log")}
+setInterval(()=>{if(!G.on||!$("#gt"))return;const m=(Date.now()-G.t0)/60000,k=G.d/1000;$("#gt").textContent=fmt(m);$("#gd").textContent=k.toFixed(2)+" km";$("#gp").textContent=k>0.05?fmt(m/k):"-"},1000);
+
+/* ===== VIEWS ===== */
+function vToday(){const h=new Date().getHours(),dw=new Date().getDay(),pl=PLAN[S.phase][(dw+6)%7],td=today(),dn=!!S.done[td],w=S.water[td]||0,br=bestRun(),tip=TIPS[Math.floor(Date.now()/864e5)%TIPS.length];
+ const isRun=/run|interval|tempo|pace|sprint/i.test(pl[0]),bad=isRun&&W.d&&W.d.cur.s<45;
+ const dl=S.exam?Math.ceil((new Date(S.exam+"T00:00")-new Date())/864e5):null;
+ return`<h2>${h<12?"Good morning":h<18?"Good afternoon":"Good evening"}</h2>
+ <div class="stats"><div><b>${streak()}</b>Day streak</div><div><b>${S.log.length}</b>Sessions</div><div><b>${S.log.filter(l=>l.date>=dstr(new Date(Date.now()-6*864e5))).length}</b>This week</div></div>
+ <div class="card hero"><div class="mute">${DAYS[dw]} · ${PHASES[S.phase]} phase</div><h3 style="font-size:1.4rem;margin-top:2px">${pl[0]}</h3><p>${pl[1]}</p>
+ ${bad?`<p style="background:rgba(255,255,255,.14);padding:10px 12px;border-radius:10px">The weather isn’t great for running right now. Try 20 min of high knees, jumping jacks, and stair climbs, or wait for the best window in the Run tab.</p>`:""}
+ <button class="btn w" onclick="tog()">${dn?"Completed. Tap to undo":"Mark session done"}</button></div>
+ ${wxMini()}
+ <div class="card"><h3>Test readiness</h3><p class="mute">Your best results against your goals. Set goals using your agency’s passing score.</p>
+ ${bar("Push-ups (1 min)",pct(best("pu"),S.g.pu),best("pu")+" / "+S.g.pu)}${bar("Sit-ups (1 min)",pct(best("su"),S.g.su),best("su")+" / "+S.g.su)}${bar("3.2 km run",br?pct(S.g.run,br):0,(br?fmt(br):"no run yet")+" / "+S.g.run+":00")}
  <div class="form"><label>Push-up goal<input type="number" value="${S.g.pu}" onchange="goal('pu',this.value)"></label><label>Sit-up goal<input type="number" value="${S.g.su}" onchange="goal('su',this.value)"></label><label class="w">3.2 km goal (minutes)<input type="number" value="${S.g.run}" onchange="goal('run',this.value)"></label></div></div>
- <div class="card o"><h3>Water: ${w} of 8 glasses</h3><div class="bar"><i style="width:${pct(w,8)}%"></i></div><div class="row"><button class="btn s" onclick="wat(1)">+1 glass</button><button class="btn s" onclick="wat(-1)">-1</button></div></div>
- <div class="card g"><div class="mute">Coach tip of the day · ${tip[0]}</div><p>${tip[1]}</p></div>
- <div class="card r"><h3>Daily reminder</h3><p class="mute">Alerts work while this page is open. For a reminder that rings even when the app is closed, add it to your phone calendar.</p>
- <div class="form"><label class="w">Remind me at<input type="time" value="${S.rt}" onchange="S.rt=this.value;save()"></label></div>
- <div class="row"><button class="btn" onclick="enNotif()">${S.rOn?"Reminders on":"Turn on reminders"}</button><button class="btn s" onclick="ics()">Add to calendar</button></div></div>`;
-}
-function vPlan(){
- const dw=(new Date().getDay()+6)%7;
- return`<h2>12-week plan</h2><div class="tabs">${PHASES.map((p,i)=>`<button class="${i===S.phase?"on":""}" onclick="S.phase=${i};save();go('plan')">${p}<br><small>Weeks ${i*4+1}-${i*4+4}</small></button>`).join("")}</div>
- <div class="card">${PLAN[S.phase].map((d,i)=>`<div class="day ${i===dw?"t":""}"><b>${DAYS[(i+1)%7]}: ${d[0]}</b><div>${d[1]}</div></div>`).join("")}</div>
- <div class="card g"><h3>Every session</h3><p>${WARM}</p></div>
- <p class="mute">Move to the next phase after 4 weeks, or sooner if the sessions feel easy. Repeat a phase if they feel too hard.</p>`;
-}
-function vLog(){
- const rows=S.log.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).slice(0,40);
- return`<h2>Training log</h2><div class="card"><div class="form">
- <label>Date<input id="ld" type="date" value="${today()}"></label>
- <label>Exercise<select id="lt" onchange="lf()">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></label>
- <label id="fr">Reps (max in 1 min)<input id="lr" type="number" min="0"></label>
- <label id="fk" style="display:none">Distance (km)<input id="lk" type="number" step="0.01" min="0"></label>
- <label id="fm" style="display:none">Time (minutes)<input id="lm" type="number" step="0.1" min="0"></label>
- <label>Effort (1 easy to 10 max)<input id="le" type="number" min="1" max="10" value="6"></label>
- <label class="w">Notes<input id="ln" maxlength="120" placeholder="How did it feel?"></label></div>
- <button class="btn" onclick="addLog()">Save entry</button></div>
- ${rows.length?`<div class="card">${rows.map(l=>`<div class="item"><div><b>${TYPES[l.type]}</b> ${l.reps?l.reps+" reps":""}${l.km?" "+l.km+" km":""}${l.min?" in "+l.min+" min":""}${l.km&&l.min?" ("+fmt(l.min/l.km)+" /km)":""}<div class="mute">${l.date} · effort ${l.rpe||"-"}${l.note?" · "+esc(l.note):""}</div></div><button onclick="del(${l.id})" aria-label="Delete entry">Delete</button></div>`).join("")}</div>`:`<p class="mute">No entries yet. Log your first workout above.</p>`}`;
-}
-function chart(pts,goal,unit){
- if(!pts.length)return`<p class="mute">Log your first entry to see your chart.</p>`;
- const W=320,H=150,p=28,ys=pts.map(a=>a.y).concat(goal?[goal]:[]);let mn=Math.min(...ys),mx=Math.max(...ys);if(mn===mx){mn-=1;mx+=1}
+ <div class="card"><h3>Test date</h3>${dl!==null?`<p style="margin:0 0 8px"><b style="font-size:1.6rem">${dl>0?dl:0}</b> ${dl===1?"day":"days"} to go</p>`:`<p class="mute">Set the date of your fitness test to start a countdown.</p>`}<label>Date<input type="date" value="${S.exam}" onchange="S.exam=this.value;save();go('today')"></label></div>
+ <div class="card"><h3>Water: ${w} of 8 glasses</h3><div class="bar"><i style="width:${pct(w,8)}%"></i></div><div class="row"><button class="btn s" onclick="wat(1)">+1 glass</button><button class="btn s" onclick="wat(-1)">Remove one</button></div></div>
+ <div class="card"><div class="mute">Coach tip · ${tip[0]}</div><p style="margin:4px 0 0">${tip[1]}</p></div>
+ <div class="card"><h3>Daily reminder</h3><p class="mute">Alerts work while this page is open. For a reminder that rings when the app is closed, add it to your phone calendar.</p><div class="form"><label class="w">Remind me at<input type="time" value="${S.rt}" onchange="S.rt=this.value;save()"></label></div><div class="row"><button class="btn" onclick="enNotif()">${S.rOn?"Reminders on":"Turn on reminders"}</button><button class="btn s" onclick="ics()">Add to calendar</button></div></div>`}
+function vPlan(){const dw=(new Date().getDay()+6)%7;
+ return`<h2>12-week plan</h2><div class="seg">${PHASES.map((p,i)=>`<button class="${i===S.phase?"on":""}" onclick="S.phase=${i};save();go('plan')">${p} · Wk ${i*4+1}-${i*4+4}</button>`).join("")}</div>
+ <div class="card" style="padding:10px">${PLAN[S.phase].map((d,i)=>`<div class="day ${i===dw?"t":""}"><b>${DAYS[(i+1)%7]}: ${d[0]}</b><span>${d[1]}</span></div>`).join("")}</div>
+ <div class="card"><h3>Every session</h3><p class="mute" style="margin:0">${WARM}</p></div><p class="mute">Move to the next phase after 4 weeks. Repeat a phase if sessions feel too hard.</p>`}
+function vLog(){const rows=S.log.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).slice(0,40);
+ return`<h2>Training log</h2><div class="card"><div class="form"><label>Date<input id="ld" type="date" value="${today()}"></label><label>Exercise<select id="lt" onchange="lf()">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></label>
+ <label id="fr">Reps (max in 1 min)<input id="lr" type="number" min="0"></label><label id="fk" style="display:none">Distance (km)<input id="lk" type="number" step="0.01" min="0"></label><label id="fm" style="display:none">Time (minutes)<input id="lm" type="number" step="0.1" min="0"></label>
+ <label>Effort (1 to 10)<input id="le" type="number" min="1" max="10" value="6"></label><label class="w">Notes<input id="ln" maxlength="120" placeholder="How did it feel?"></label></div><button class="btn" style="width:100%" onclick="addLog()">Save entry</button></div>
+ ${rows.length?`<div class="card">${rows.map(l=>`<div class="item"><div><b>${TYPES[l.type]}</b> ${l.reps?l.reps+" reps":""}${l.km?" "+l.km+" km":""}${l.min?" in "+l.min+" min":""}${l.km&&l.min?" ("+fmt(l.min/l.km)+" /km)":""}<div class="mute">${l.date} · effort ${l.rpe||"-"}${l.note?" · "+esc(l.note):""}</div></div><button onclick="del(${l.id})" aria-label="Delete entry">Delete</button></div>`).join("")}</div>`:`<p class="mute">No entries yet. Log your first workout above.</p>`}`}
+function chart(pts,goal,u){if(!pts.length)return`<p class="mute">Log your first entry to see your chart.</p>`;
+ const W=320,H=150,p=30,ys=pts.map(a=>a.y).concat(goal?[goal]:[]);let mn=Math.min(...ys),mx=Math.max(...ys);if(mn===mx){mn-=1;mx+=1}
  const X=i=>pts.length>1?p+i*(W-2*p)/(pts.length-1):W/2,Y=v=>H-p-(v-mn)/(mx-mn)*(H-2*p);
- return`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Progress chart">${goal?`<line x1="${p}" x2="${W-p}" y1="${Y(goal)}" y2="${Y(goal)}" stroke="#fcc928" stroke-dasharray="5 4"/><text x="${W-p}" y="${Y(goal)-4}" fill="#fcc928" font-size="10" text-anchor="end">goal</text>`:""}
- <polyline fill="none" stroke="#3b7bff" stroke-width="3" points="${pts.map((a,i)=>X(i)+","+Y(a.y)).join(" ")}"/>
- ${pts.map((a,i)=>`<circle cx="${X(i)}" cy="${Y(a.y)}" r="4" fill="#3ecf8e"/>`).join("")}
- <text x="${p}" y="${H-6}" fill="#9db0cb" font-size="10">${pts[0].x}</text><text x="${W-p}" y="${H-6}" fill="#9db0cb" font-size="10" text-anchor="end">${pts[pts.length-1].x}</text>
- <text x="4" y="${Y(mx)+4}" fill="#9db0cb" font-size="10">${unit(mx)}</text><text x="4" y="${Y(mn)+4}" fill="#9db0cb" font-size="10">${unit(mn)}</text></svg>`;
-}
-function vProg(){
- const L=S.log.slice().sort((a,b)=>a.date.localeCompare(b.date));let pts,goal,u=v=>Math.round(v);
- if(met==="pu"){pts=L.filter(l=>l.type==="pu"&&l.reps).map(l=>({x:l.date.slice(5),y:+l.reps}));goal=S.g.pu}
- else if(met==="su"){pts=L.filter(l=>l.type==="su"&&l.reps).map(l=>({x:l.date.slice(5),y:+l.reps}));goal=S.g.su}
- else{pts=L.filter(l=>l.type==="run"&&l.km>=1&&l.min>0).map(l=>({x:l.date.slice(5),y:l.min/l.km*3.2}));goal=S.g.run;u=fmt}
- const km=S.log.filter(l=>l.type==="run").reduce((a,l)=>a+(+l.km||0),0);
- return`<h2>Progress</h2><div class="tabs">${[["pu","Push-ups"],["su","Sit-ups"],["run","3.2 km pace"]].map(([k,n])=>`<button class="${k===met?"on":""}" onclick="met='${k}';go('prog')">${n}</button>`).join("")}</div>
- <div class="card">${chart(pts,goal,u)}<p class="mute">${met==="run"?"Projected 3.2 km time from your runs. Lower is better.":"Your best reps per entry. Higher is better."}</p></div>
- <div class="stats"><div><b>${km.toFixed(1)}</b>km run</div><div><b>${best("pu")}</b>best push-ups</div><div><b>${best("su")}</b>best sit-ups</div></div>
- <button class="btn s" style="width:100%" onclick="exp()">Download backup of my data</button>
- <label style="margin-top:12px">Restore from backup<input type="file" accept=".json" onchange="imp(this)"></label>`;
-}
-function vCoach(){
- return`<h2>Coach’s corner</h2><p class="mute">Evidence-based training principles written like a coach would explain them. They are general guidance, not a replacement for a doctor or a certified trainer.</p>
- ${TIPS.map(t=>`<details><summary>${t[0]}: ${t[1].split(".")[0]}</summary><p>${t[1]}</p></details>`).join("")}
- <div class="card o" style="margin-top:14px"><h3>Test day checklist</h3>${CHECK.map((c,i)=>`<div class="item" style="justify-content:flex-start"><input type="checkbox" id="c${i}" style="width:22px;margin:0"><label for="c${i}" style="font-size:16px;color:var(--ink)">${c}</label></div>`).join("")}</div>`;
-}
-function vTools(){
- const b=S.body.slice(-1)[0];
- return`<h2>Tools</h2>
- <div class="card g"><h3>1-minute test timer</h3><p class="mute">Prop your phone up and tap the big button for each rep. It starts with a 3-second countdown.</p>
- <div class="big" id="tt" style="text-align:center;margin:10px 0">60</div>
- <button class="tap" id="tb" onclick="tap()" disabled>0</button>
- <div class="row" style="margin-top:10px"><select id="ts"><option value="pu">Push-ups</option><option value="su">Sit-ups</option></select><button class="btn" id="tg" onclick="startT()">Start</button><button class="btn ok" id="tsv" onclick="saveT()" disabled>Save to log</button></div></div>
- <div class="card"><h3>Pace calculator</h3><div class="form"><label>Distance (km)<input id="pk" type="number" step="0.01" value="3.2"></label><label>Time (mm:ss)<input id="pm" placeholder="18:30"></label></div>
- <button class="btn s" onclick="pace()">Calculate</button><p id="po" class="mute"></p></div>
- <div class="card o"><h3>Body weight and BMI</h3><div class="form"><label>Height (cm)<input id="bh" type="number" value="${b?b.h:""}"></label><label>Weight (kg)<input id="bw" type="number" step="0.1"></label></div>
- <button class="btn s" onclick="addBody()">Save</button>
- ${S.body.slice(-5).reverse().map(e=>{const m=e.w/((e.h/100)**2);return`<div class="item"><span>${e.date}: ${e.w} kg</span><span class="mute">BMI ${m.toFixed(1)} ${m<18.5?"(under)":m<25?"(normal)":"(over)"}</span></div>`}).join("")}</div>`;
-}
-const VIEWS={today:vToday,plan:vPlan,log:vLog,prog:vProg,coach:vCoach,tools:vTools};
-const NAVS=[["today","Today"],["plan","Plan"],["log","Log"],["prog","Stats"],["coach","Coach"],["tools","Tools"]];
-function go(v){view=v;clearInterval(tm);tm=null;$("#v").innerHTML=VIEWS[v]();
- $("#nav").innerHTML=NAVS.map(([k,n])=>`<button class="${k===v?"on":""}" onclick="go('${k}')">${n}</button>`).join("");
- $("#hd").textContent=new Date().toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});window.scrollTo(0,0)}
-function tog(){const t=today();if(S.done[t])delete S.done[t];else S.done[t]=1;save();go("today")}
-function goal(k,v){S.g[k]=+v||S.g[k];save();go("today")}
-function wat(n){const t=today();S.water[t]=Math.max(0,(S.water[t]||0)+n);save();go("today")}
+ return`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Progress chart">${goal?`<line x1="${p}" x2="${W-6}" y1="${Y(goal)}" y2="${Y(goal)}" stroke="#b45309" stroke-dasharray="4 4"/><text x="${W-6}" y="${Y(goal)-4}" fill="#b45309" font-size="10" text-anchor="end">goal</text>`:""}
+ <polyline fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round" points="${pts.map((a,i)=>X(i)+","+Y(a.y)).join(" ")}"/>${pts.map((a,i)=>`<circle cx="${X(i)}" cy="${Y(a.y)}" r="3.5" fill="#1d4ed8"/>`).join("")}
+ <g fill="#64748b" font-size="10"><text x="${p}" y="${H-8}">${pts[0].x}</text><text x="${W-6}" y="${H-8}" text-anchor="end">${pts[pts.length-1].x}</text><text x="2" y="${Y(mx)+4}">${u(mx)}</text><text x="2" y="${Y(mn)+4}">${u(mn)}</text></g></svg>`}
+function vProg(){const L=S.log.slice().sort((a,b)=>a.date.localeCompare(b.date));let pts,goal,u=v=>Math.round(v);
+ if(met==="run"){pts=L.filter(l=>l.type==="run"&&l.km>=1&&l.min>0).map(l=>({x:l.date.slice(5),y:l.min/l.km*3.2}));goal=S.g.run;u=fmt}else{pts=L.filter(l=>l.type===met&&l.reps).map(l=>({x:l.date.slice(5),y:+l.reps}));goal=S.g[met]}
+ const wk=[0,1,2,3].map(i=>{const a=dstr(new Date(Date.now()-(i*7+6)*864e5)),b=dstr(new Date(Date.now()-i*7*864e5));return S.log.filter(l=>l.date>=a&&l.date<=b).length}).reverse();
+ return`<h2>Progress</h2><div class="seg">${[["pu","Push-ups"],["su","Sit-ups"],["run","3.2 km"]].map(([k,n])=>`<button class="${k===met?"on":""}" onclick="met='${k}';go('prog')">${n}</button>`).join("")}</div>
+ <div class="card">${chart(pts,goal,u)}<p class="mute" style="margin:6px 0 0">${met==="run"?"Projected 3.2 km time from your runs. Lower is better.":"Best reps per entry. Higher is better."}</p></div>
+ <div class="stats"><div><b>${km().toFixed(1)}</b>Km run</div><div><b>${best("pu")}</b>Best push-ups</div><div><b>${best("su")}</b>Best sit-ups</div></div>
+ <div class="card"><h3>Sessions per week</h3>${wk.map((n,i)=>bar(i===3?"This week":(3-i)+" week"+(3-i>1?"s":"")+" ago",pct(n,7),n+" sessions")).join("")}</div>`}
+function vMore(){return`<h2>More</h2><div class="seg">${[["coach","Coach"],["tools","Tools"],["badges","Badges"]].map(([k,n])=>`<button class="${k===mo?"on":""}" onclick="mo='${k}';go('more')">${n}</button>`).join("")}</div>`+(mo==="coach"?mCoach():mo==="tools"?mTools():mBadges())}
+function mCoach(){return`<p class="mute">Evidence-based training principles explained like a coach would. This is general guidance, not a replacement for a doctor or certified trainer.</p>${TIPS.map(t=>`<details><summary>${t[0]}: ${t[1].split(".")[0]}</summary><p>${t[1]}</p></details>`).join("")}
+ <div class="card" style="margin-top:12px"><h3>Test day checklist</h3>${CHECK.map((c,i)=>`<div class="item" style="justify-content:flex-start;align-items:center"><input type="checkbox" id="c${i}" style="width:20px;margin:0"><label for="c${i}" style="font-size:15px;color:var(--ink)">${c}</label></div>`).join("")}</div>`}
+function mBadges(){const n=BADGES.filter(b=>b[2](S)).length;return`<p class="mute">${n} of ${BADGES.length} earned</p><div class="card">${BADGES.map(b=>{const e=b[2](S);return`<div class="item"><div><b>${b[0]}</b><div class="mute">${b[1]}</div></div><span class="${e?"good":"mute"}" style="font-weight:600">${e?"Earned":"Locked"}</span></div>`}).join("")}</div>`}
+function mTools(){const b=S.body.slice(-1)[0];return`
+ <div class="card"><h3>1-minute test timer</h3><p class="mute">Prop your phone up and tap for each rep. A 3-second countdown comes first.</p><div class="clock" id="tt">60</div><button class="tap" id="tb" onclick="tap()" disabled>0</button>
+ <div class="row" style="margin-top:10px"><select id="ts"><option value="pu">Push-ups</option><option value="su">Sit-ups</option></select><button class="btn" id="tg" onclick="startT()">Start</button><button class="btn s" id="tsv" onclick="saveT()" disabled>Save to log</button></div></div>
+ <div class="card"><h3>Interval timer</h3><div class="form"><label>Work (sec)<input id="iw" type="number" value="60"></label><label>Rest (sec)<input id="ir" type="number" value="90"></label><label class="w">Rounds<input id="in" type="number" value="6"></label></div><div class="clock" id="io" style="font-size:1.6rem">Ready</div><div class="row"><button class="btn" onclick="startI()">Start</button><button class="btn s" onclick="clearInterval(it);$('#io').textContent='Stopped'">Stop</button></div></div>
+ <div class="card"><h3>Pace calculator</h3><div class="form"><label>Distance (km)<input id="pk" type="number" step="0.01" value="3.2"></label><label>Time (mm:ss)<input id="pm" placeholder="18:30"></label></div><button class="btn s" onclick="pace()">Calculate</button><p id="po" class="mute"></p></div>
+ <div class="card"><h3>Weight and BMI</h3><div class="form"><label>Height (cm)<input id="bh" type="number" value="${b?b.h:""}"></label><label>Weight (kg)<input id="bw" type="number" step="0.1"></label></div><button class="btn s" onclick="addBody()">Save</button>
+ ${S.body.slice(-5).reverse().map(e=>{const m=e.w/((e.h/100)**2);return`<div class="item"><span>${e.date}: ${e.w} kg</span><span class="mute">BMI ${m.toFixed(1)} ${m<18.5?"(under)":m<25?"(normal)":"(over)"}</span></div>`}).join("")}</div>
+ <div class="card"><h3>Backup</h3><button class="btn s" style="width:100%" onclick="exp()">Download backup</button><label style="margin-top:10px">Restore from backup<input type="file" accept=".json" onchange="imp(this)"></label></div>`}
+const VIEWS={today:vToday,run:vRun,plan:vPlan,log:vLog,prog:vProg,more:vMore};
+const IC={today:"M3 11l9-8 9 8M5 10v10h14V10",run:"M3 12h4l3-8 4 16 3-8h4",plan:"M4 6h16v14H4zM4 10h16M9 3v4M15 3v4",log:"M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01",prog:"M5 20V10M12 20V4M19 20v-7",more:"M5 12h.01M12 12h.01M19 12h.01"};
+const NAVS=[["today","Today"],["run","Run"],["plan","Plan"],["log","Log"],["prog","Stats"],["more","More"]];
+function go(v,keep){view=v;if(!keep){clearInterval(tm);tm=null}const y=window.scrollY;$("#v").innerHTML=VIEWS[v]();
+ $("#nav").innerHTML=NAVS.map(([k,n])=>`<button class="${k===v?"on":""}" onclick="go('${k}')" ${k===v?'aria-current="page"':""}><svg viewBox="0 0 24 24"><path d="${IC[k]}"/></svg>${n}</button>`).join("");
+ $("#hd").textContent=new Date().toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});window.scrollTo(0,keep?y:0)}
+/* ===== ACTIONS ===== */
+function tog(){const t=today();if(S.done[t])delete S.done[t];else S.done[t]=1;save();go("today",1)}
+function goal(k,v){S.g[k]=+v||S.g[k];save();go("today",1)}
+function wat(n){const t=today();S.water[t]=Math.max(0,(S.water[t]||0)+n);save();go("today",1)}
 function lf(){const t=$("#lt").value;$("#fr").style.display=(t==="pu"||t==="su")?"":"none";$("#fk").style.display=t==="run"?"":"none";$("#fm").style.display=(t==="run"||t==="str"||t==="mob")?"":"none"}
 function addLog(){const t=$("#lt").value,e={id:Date.now(),date:$("#ld").value||today(),type:t,reps:+$("#lr").value||0,km:+$("#lk").value||0,min:+$("#lm").value||0,rpe:+$("#le").value||0,note:$("#ln").value};
- if(!e.reps&&!e.km&&!e.min){alert("Enter reps, distance, or time first.");return}
- if(t==="pu"||t==="su"){e.km=0;e.min=0}else e.reps=0;
- S.log.push(e);save();go("log")}
+ if(!e.reps&&!e.km&&!e.min){ban("Enter reps, distance, or time first.");return}if(t==="pu"||t==="su"){e.km=0;e.min=0}else e.reps=0;S.log.push(e);save();go("log")}
 function del(id){S.log=S.log.filter(l=>l.id!==id);save();go("log")}
-function addBody(){const h=+$("#bh").value,w=+$("#bw").value;if(!h||!w)return;S.body.push({date:today(),h,w});save();go("tools")}
-function pace(){const km=+$("#pk").value,p=$("#pm").value.split(":"),m=(+p[0]||0)+(+p[1]||0)/60;
- $("#po").textContent=km&&m?`Pace: ${fmt(m/km)} per km. Projected 3.2 km: ${fmt(m/km*3.2)}.`:"Enter a distance and a time like 18:30."}
-/* timer */
+function addBody(){const h=+$("#bh").value,w=+$("#bw").value;if(!h||!w)return;S.body.push({date:today(),h,w});save();go("more")}
+function pace(){const k=+$("#pk").value,p=$("#pm").value.split(":"),m=(+p[0]||0)+(+p[1]||0)/60;$("#po").textContent=k&&m?`Pace: ${fmt(m/k)} per km. Projected 3.2 km: ${fmt(m/k*3.2)}.`:"Enter a distance and a time like 18:30."}
 let tc=0,tr=0;
 function beep(){try{const c=new AudioContext(),o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();setTimeout(()=>{o.stop();c.close()},250)}catch(e){}}
-function startT(){clearInterval(tm);tc=0;tr=0;$("#tb").textContent="0";$("#tsv").disabled=true;$("#tg").disabled=true;
- const t0=Date.now();tm=setInterval(()=>{const s=(Date.now()-t0)/1000;
-  if(s<3){$("#tt").textContent="Get ready "+Math.ceil(3-s);$("#tb").disabled=true}
-  else if(s<63){if(!tr){tr=1;beep()}$("#tb").disabled=false;$("#tt").textContent=Math.ceil(63-s)}
-  else{clearInterval(tm);$("#tt").textContent="Time!";$("#tb").disabled=true;$("#tg").disabled=false;$("#tsv").disabled=false;beep();try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}}},200)}
+function startT(){clearInterval(tm);tc=0;tr=0;$("#tb").textContent="0";$("#tsv").disabled=true;$("#tg").disabled=true;const t0=Date.now();
+ tm=setInterval(()=>{const s=(Date.now()-t0)/1000;if(s<3){$("#tt").textContent="Ready "+Math.ceil(3-s);$("#tb").disabled=true}else if(s<63){if(!tr){tr=1;beep()}$("#tb").disabled=false;$("#tt").textContent=Math.ceil(63-s)}
+ else{clearInterval(tm);$("#tt").textContent="Time";$("#tb").disabled=true;$("#tg").disabled=false;$("#tsv").disabled=false;beep();try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}}},200)}
 function tap(){tc++;$("#tb").textContent=tc}
 function saveT(){S.log.push({id:Date.now(),date:today(),type:$("#ts").value,reps:tc,km:0,min:0,rpe:9,note:"Timed test"});save();go("log")}
-/* reminders */
-function enNotif(){try{Notification.requestPermission().then(p=>{S.rOn=p==="granted";save();ban(p==="granted"?"Reminders are on at "+S.rt+". Keep this page open.":"Notifications are blocked. Use Add to calendar instead.");go("today")})}catch(e){ban("This browser can’t show notifications. Use Add to calendar instead.")}}
-function ban(t){const b=$("#ban");b.textContent=t;b.style.display="block";setTimeout(()=>b.style.display="none",8000)}
-setInterval(()=>{const n=new Date(),hm=pad(n.getHours())+":"+pad(n.getMinutes()),k=today()+hm;
- if(hm===S.rt&&S.last!==k&&!S.done[today()]){S.last=k;save();const m="Time to train. Today: "+PLAN[S.phase][(n.getDay()+6)%7][0]+".";ban(m);
-  try{if(S.rOn&&Notification.permission==="granted")new Notification("Handa Fit",{body:m})}catch(e){}}},20000);
-function ics(){const n=new Date(),[h,m]=S.rt.split(":"),d=dstr(n).replace(/-/g,"");
- const t=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Handa Fit//EN\r\nBEGIN:VEVENT\r\nUID:handa-fit-daily@local\r\nDTSTAMP:${d}T000000Z\r\nDTSTART:${d}T${h}${m}00\r\nDURATION:PT1H\r\nRRULE:FREQ=DAILY\r\nSUMMARY:Handa Fit training\r\nDESCRIPTION:Open your Handa Fit app and do today’s session.\r\nBEGIN:VALARM\r\nTRIGGER:PT0M\r\nACTION:DISPLAY\r\nDESCRIPTION:Time to train\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR`;
- dl(t,"handa-fit-daily.ics","text/calendar");ban("Open the downloaded file to add the daily reminder to your calendar.")}
+function startI(){const w=+$("#iw").value||30,r=+$("#ir").value||30,n=+$("#in").value||6;let ph=0,rd=1,left=w;clearInterval(it);beep();const show=()=>{$("#io").textContent=(ph?"Rest ":"Work ")+left+"s · round "+rd+"/"+n};show();
+ it=setInterval(()=>{left--;if(left<=0){if(ph===0){ph=1;left=r}else{ph=0;left=w;rd++}if(rd>n){clearInterval(it);$("#io").textContent="Done. Great work.";beep();return}beep()}if($("#io"))show()},1000)}
+function enNotif(){try{Notification.requestPermission().then(p=>{S.rOn=p==="granted";save();ban(p==="granted"?"Reminders are on at "+S.rt+". Keep this page open.":"Notifications are blocked. Use Add to calendar instead.");go("today",1)})}catch(e){ban("Notifications aren’t supported here. Use Add to calendar instead.")}}
+function ban(t){const b=$("#ban");b.textContent=t;b.style.display="block";clearTimeout(ban.t);ban.t=setTimeout(()=>b.style.display="none",6000)}
+setInterval(()=>{const n=new Date(),hm=pad(n.getHours())+":"+pad(n.getMinutes()),k=today()+hm;if(hm===S.rt&&S.last!==k&&!S.done[today()]){S.last=k;save();let m="Time to train. Today: "+PLAN[S.phase][(n.getDay()+6)%7][0]+".";if(W.d)m+=" Running conditions: "+W.d.cur.s+"/100.";ban(m);try{if(S.rOn&&Notification.permission==="granted")new Notification("Handa Fit Pro",{body:m})}catch(e){}}},20000);
+function ics(){const d=dstr(new Date()).replace(/-/g,""),[h,m]=S.rt.split(":");
+ dl(`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Handa Fit Pro//EN\r\nBEGIN:VEVENT\r\nUID:handa-fit-daily@local\r\nDTSTAMP:${d}T000000Z\r\nDTSTART:${d}T${h}${m}00\r\nDURATION:PT1H\r\nRRULE:FREQ=DAILY\r\nSUMMARY:Handa Fit training\r\nDESCRIPTION:Open Handa Fit Pro and do today’s session.\r\nBEGIN:VALARM\r\nTRIGGER:PT0M\r\nACTION:DISPLAY\r\nDESCRIPTION:Time to train\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR`,"handa-fit-daily.ics","text/calendar");ban("Open the downloaded file to add the daily reminder to your calendar.")}
 function dl(t,n,ty){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:ty}));a.download=n;a.click()}
 function exp(){dl(JSON.stringify(S),"handa-fit-backup.json","application/json")}
-function imp(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{S=Object.assign({},DEF,JSON.parse(r.result));save();go("prog");ban("Backup restored.")}catch(e){ban("That file could not be read.")}};r.readAsText(f)}
-go("today");
+function imp(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{S=Object.assign({},DEF,JSON.parse(r.result));save();go("more");ban("Backup restored.")}catch(e){ban("That file could not be read.")}};r.readAsText(f)}
+go("today");loadWx();setInterval(loadWx,6e5);
 </script>
 </body>
 </html>
