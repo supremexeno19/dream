@@ -1,47 +1,34 @@
-HANDA FIT PRO V2 — PWA UPGRADE
+HANDA FIT PRO — VERSION 2.1.0
 
-This package is based on your uploaded dream-main.zip source. It preserves the
-existing fitness plans, GPS run tracker, workout timers, training log, stats,
-badges, weather advice, Spotify player, and local backup.
+This package updates the existing Handa Fit Pro GitHub Pages app while keeping its current app identity, local-storage key, workout log, plans, timers, GPS tracker, weather, Spotify player, and PWA files.
 
-V2 improvements:
-- Update-aware service worker with an in-app "Update available" prompt.
-- Update is applied only when the user taps "Update now".
-- Automatic service-worker update checks when the app opens and returns to the foreground.
-- Manual light / dark / system theme preference.
-- Install button when the browser supports the install prompt.
-- Training-log CSV export alongside the existing JSON backup / restore.
-- Existing localStorage data key is retained ("handa-fit-pro") so same-origin
-  saved training data remains available after updating.
+NEW IN VERSION 2.1.0
+- Exercise Academy in More > Academy:
+  - Step-by-step exercise demonstrations and form cues for push-ups, sit-ups, squats, planks, and running drills.
+  - Common technique mistakes and easier/harder variations.
+  - 8-minute warm-up and 5-minute cool-down guides.
+  - Injury-prevention and stop-training safety reminders.
+- Running Performance Tracker in the Run tab:
+  - 1 km, 2 km, 3 km, and 3.2 km benchmark targets.
+  - Target pace calculator with 400 m and kilometre splits and projected 3.2 km time.
+  - Manual running-record entry and a recent-record history.
+  - GPS runs saved to the existing training log also appear in running records.
+- Service-worker cache version increased so installed PWAs can detect the new app files.
 
-PUBLISH TO GITHUB PAGES
-1. Extract this ZIP.
+UPLOAD TO GITHUB PAGES
+1. Download and extract this ZIP.
 2. Open https://github.com/supremexeno19/dream
-3. Upload/replace the files in the repository root:
-   index.html
-   sw.js
-   manifest.webmanifest
-   icon-192.png
-   icon-512.png
-   apple-touch-icon.png
-4. Keep the repository's existing README or other unrelated files if desired.
-5. Commit to the main branch and wait for GitHub Pages to deploy.
-6. Open https://supremexeno19.github.io/dream/ while online.
+3. Upload the files from this package to the repository root.
+4. Replace the existing index.html and sw.js when GitHub asks.
+5. Keep the manifest and icon files in the root too. Do not delete unrelated repository files.
+6. Commit to the main branch and wait for GitHub Pages to publish.
+7. Open https://supremexeno19.github.io/dream/ online once so the installed app can check for the update.
 
-IMPORTANT
-- Replace BOTH index.html and sw.js. Replacing only one will not enable all V2
-  features.
-- Keep the app under the same GitHub Pages URL (/dream/). The saved data is
-  stored in this browser on this device; the update does not migrate it to a
-  different browser/device.
-- The update prompt appears after the new service worker is downloaded and
-  installed. It may take a reload or reopening the app for the browser to
-  discover the deployment. The user can tap "Update now" to activate it.
-- Offline access is limited to cached app-shell files. Live weather, GPS map/
-  location services, Google Fonts and Spotify require internet and/or browser
-  permissions.
-- The app does not send background push notifications. The update prompt is
-  shown while the app is open or reopened and online.
-- Confirm current recruitment fitness standards with the relevant agency;
-  in-app standards are labelled as reported guidance, not guaranteed official
-  requirements.
+DATA NOTES
+- The existing localStorage key is retained to preserve training data on the same browser and device.
+- Manual running records are saved into the existing training log as Run entries. GPS runs saved to the log also appear in the running record history.
+- Local browser data is not cloud-synced. Export a backup before clearing browser data or changing phones.
+- Spotify full-length playback remains subject to Spotify account, track, and device availability. Use Open in Spotify when the embedded player only offers a preview.
+
+SAFETY
+Exercise information is general education, not a diagnosis or individualized medical advice. Follow the exact fitness-test technique and standards supplied by the recruiting agency. Stop for sharp/worsening pain, chest pain, fainting, or unusual severe breathlessness and seek appropriate medical help.
