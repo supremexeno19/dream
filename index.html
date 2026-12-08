@@ -237,7 +237,7 @@ function mStd(){const s=STD.find(x=>x.id===sa);return`<div class="card"><label>A
  <div class="card"><h3>Before you rely on these</h3><p class="mute" style="margin:0">These are reported minimums, not official tables, and agencies change them by batch. Confirm the current standard in your agency’s recruitment announcement, and train for 10 to 15% above the minimum so one bad day does not cost you the slot.</p></div>`}
 function preset(k){const p=STD.find(x=>x.id===sa).p[k];S.g={pu:p[0],su:p[1],run:p[2]};save();ban("Goals updated. Aim 10 to 15% above the minimum.");go("today")}
 /* ===== STATE ===== */
-const K="handa-fit-pro",DEF={log:[],body:[],phase:0,g:{pu:40,su:45,run:18},rt:"05:30",rOn:false,done:{},water:{},last:"",exam:"",loc:{lat:6.5035,lon:124.8469,name:"Koronadal City"}};
+const K="handa-fit-pro",DEF={log:[],body:[],phase:0,g:{pu:40,su:45,run:18},rt:"05:30",rOn:false,done:{},water:{},last:"",exam:"",stepLeague:{goal:8000,days:{}},loc:{lat:6.5035,lon:124.8469,name:"Koronadal City"}};
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){S=Object.assign({},DEF)}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,"0");
@@ -374,8 +374,48 @@ function mAcademy(){return`<p class="mute">Practical movement guides for test pr
  <div class="card"><h3>Cool-down · 5 minutes</h3><p class="mute">Let breathing and heart rate settle. Stretch gently; do not force a painful range.</p>${[["2 min","Slow walk until breathing settles"],["30 sec each","Calf stretch, each side"],["30 sec each","Hip-flexor stretch, each side"],["30 sec each","Hamstring stretch, each side"],["30 sec","Chest and shoulder stretch"]].map(x=>`<div class="item"><b>${x[0]}</b><span style="text-align:right">${x[1]}</span></div>`).join("")}</div>
  <div class="card"><h3>Injury prevention</h3>${["Increase weekly running distance gradually; avoid sudden jumps in mileage or intensity.","Keep most running easy and separate hard sessions with easy or rest days.","Wear comfortable shoes that fit; replace them when worn or uncomfortable.","Drink water regularly and adjust training during hot or humid weather.","Stop if pain is sharp, worsening, changes your movement, or comes with swelling.","Seek urgent medical help for chest pain, fainting, severe breathlessness, or heat-illness symptoms.","Allow recovery and sleep; do not try to make up missed sessions by doubling workouts."].map(x=>`<div class="item"><span>${x}</span></div>`).join("")}<p class="mute" style="margin-top:10px">General training education only. If you have an injury, medical condition, or persistent pain, get advice from a qualified health professional before continuing.</p></div>`}
 function mBadges(){const n=BADGES.filter(b=>b[2](S)).length;return`<p class="mute">${n} of ${BADGES.length} earned</p><div class="card">${BADGES.map(b=>{const e=b[2](S);return`<div class="item"><div><b>${b[0]}</b><div class="mute">${b[1]}</div></div><span class="${e?"good":"mute"}" style="font-weight:600">${e?"Earned":"Locked"}</span></div>`}).join("")}</div>`}
-function mTools(){const b=S.body.slice(-1)[0];return`
- ${alarmCard()}<div class="card"><h3>1-minute test timer</h3><p class="mute">Prop your phone up and tap for each rep. A 3-second countdown comes first.</p><div class="clock" id="tt">60</div><button class="tap" id="tb" onclick="tap()" disabled>0</button>
+
+/* ===== ORIGINAL STEP LEAGUE ===== */
+function stepDay(){
+ if(!S.stepLeague)S.stepLeague={goal:8000,days:{}};
+ if(!S.stepLeague.days)S.stepLeague.days={};
+ const d=today();
+ if(!S.stepLeague.days[d])S.stepLeague.days[d]={self:0,rivals:[]};
+ return S.stepLeague.days[d];
+}
+function stepLeagueCard(){
+ const day=stepDay(),goal=+(S.stepLeague.goal||8000),total=+(day.self||0);
+ const rows=[{id:"self",name:"You",steps:total,self:true},...(day.rivals||[])].sort((a,b)=>b.steps-a.steps);
+ const rank=rows.findIndex(x=>x.self)+1,pct=Math.min(100,Math.round(total/goal*100));
+ return `<div class="card" style="border-color:var(--acc);">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+ <div><div class="mute" style="font-weight:700;letter-spacing:.08em;text-transform:uppercase">Handa Fit Pro · Community challenge</div><h3 style="margin:5px 0 2px">Step League</h3><p class="mute" style="margin:0">A daily walking leaderboard. Move more, climb the ranks.</p></div>
+ <div style="font-size:28px">🏆</div></div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0">
+ <div style="background:var(--bg);border-radius:12px;padding:13px"><div class="mute">Your steps today</div><div style="font-size:26px;font-weight:800">${total.toLocaleString()}</div></div>
+ <div style="background:var(--bg);border-radius:12px;padding:13px"><div class="mute">Current position</div><div style="font-size:26px;font-weight:800">#${rank}</div></div></div>
+ <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mute)"><span>Daily goal: ${goal.toLocaleString()}</span><b>${pct}%</b></div><div class="bar" style="height:10px"><i style="width:${pct}%;background:var(--acc)"></i></div>
+ <div class="form" style="margin-top:14px"><label class="w">Update your step count<input id="sl-self" type="number" min="0" step="1" value="${total}" placeholder="Enter today's steps"></label><label class="w">Daily step goal<input id="sl-goal" type="number" min="100" step="100" value="${goal}"></label></div>
+ <button class="btn" style="width:100%" onclick="stepSave()">Save my steps</button>
+ <div style="display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px"><b>Today's leaderboard</b><span class="mute">${rows.length} ${rows.length===1?"player":"players"}</span></div>
+ ${rows.map((r,i)=>`<div class="item" style="align-items:center;gap:8px"><div style="display:flex;align-items:center;gap:9px;min-width:0"><b style="width:24px;color:var(--mute)">#${i+1}</b><span style="width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--soft)">${i===0?"🥇":i===1?"🥈":i===2?"🥉":"👟"}</span><div style="min-width:0"><b>${esc(r.name)}</b>${r.self?'<div class="mute">Your profile</div>':''}</div></div><div style="text-align:right;white-space:nowrap"><b>${(+r.steps).toLocaleString()}</b><div class="mute">steps</div></div>${r.self?"":`<button aria-label="Remove ${esc(r.name)}" onclick="stepRemove(${r.id})">Remove</button>`}</div>`).join("")}
+ <details style="margin-top:14px"><summary style="font-weight:650;cursor:pointer">Add a competitor</summary><div class="form" style="margin-top:12px"><label>Name<input id="sl-name" maxlength="28" placeholder="Friend or teammate"></label><label>Today's steps<input id="sl-rival" type="number" min="0" step="1" value="0"></label></div><button class="btn s" style="width:100%" onclick="stepAddRival()">Add to leaderboard</button></details>
+ <p class="mute" style="margin:14px 0 0;line-height:1.5">Prototype note: step counts and competitors are entered manually and saved on this device. Automatic phone-health syncing and a shared live leaderboard need a connected health-data service and secure online backend.</p>
+ </div>`;
+}
+function stepSave(){
+ const n=Number($("#sl-self").value),g=Number($("#sl-goal").value);
+ if(!Number.isFinite(n)||n<0||!Number.isInteger(n)||!Number.isFinite(g)||g<100||!Number.isInteger(g)){toast("Enter valid whole-number step counts and a goal of at least 100.");return}
+ const d=stepDay();d.self=n;S.stepLeague.goal=g;save();go("more");mo="tools";go("more");
+}
+function stepAddRival(){
+ const name=$("#sl-name").value.trim(),steps=Number($("#sl-rival").value);
+ if(!name||!Number.isInteger(steps)||steps<0){toast("Enter a name and a valid step count.");return}
+ const d=stepDay();if(d.rivals.some(r=>r.name.toLowerCase()===name.toLowerCase())){toast("That competitor is already on today's board.");return}
+ d.rivals.push({id:Date.now(),name,steps});save();mo="tools";go("more");
+}
+function stepRemove(id){const d=stepDay();d.rivals=d.rivals.filter(r=>r.id!==id);save();mo="tools";go("more")}
+function mTools(){const b=S.body.slice(-1)[0];return`\n ${stepLeagueCard()}\n ${alarmCard()}<div class="card"><h3>1-minute test timer</h3><p class="mute">Prop your phone up and tap for each rep. A 3-second countdown comes first.</p><div class="clock" id="tt">60</div><button class="tap" id="tb" onclick="tap()" disabled>0</button>
  <div class="row" style="margin-top:10px"><select id="ts"><option value="pu">Push-ups</option><option value="su">Sit-ups</option></select><button class="btn" id="tg" onclick="startT()">Start</button><button class="btn s" id="tsv" onclick="saveT()" disabled>Save to log</button></div></div>
  <div class="card"><h3>Interval timer</h3><div class="form"><label>Work (sec)<input id="iw" type="number" value="60"></label><label>Rest (sec)<input id="ir" type="number" value="90"></label><label class="w">Rounds<input id="in" type="number" value="6"></label></div><div class="clock" id="io" style="font-size:1.6rem">Ready</div><div class="row"><button class="btn" onclick="startI()">Start</button><button class="btn s" onclick="clearInterval(it);$('#io').textContent='Stopped'">Stop</button></div></div>
  <div class="card"><h3>Pace calculator</h3><div class="form"><label>Distance (km)<input id="pk" type="number" step="0.01" value="3.2"></label><label>Time (mm:ss)<input id="pm" placeholder="18:30"></label></div><button class="btn s" onclick="pace()">Calculate</button><p id="po" class="mute"></p></div>
