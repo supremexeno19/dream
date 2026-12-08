@@ -824,9 +824,9 @@ function vSteps(){return `<button class="btn s" onclick="go('today')" style="mar
 VIEWS.steps=vSteps;
 
 
-/* ===== ONLINE: Supabase REST (no library) + automatic health sync ===== */
+/* ===== ONLINE: Supabase REST (wnlnhhyqvmqnqhuzhxtw) + automatic health sync ===== */
 /* OPTIONAL: paste your Supabase Project URL and anon public key here to make index.html fully standalone. */
-const HFP_INLINE={url:'',key:''};
+const HFP_INLINE={url:'wnlnhhyqvmqnqhuzhxtw',key:'sb_publishable_v5XME-XLGUEH8Ne8ssJ5-w_rDFCUFTi'};
 const SBC=Object.assign({url:'',key:''},HFP_INLINE,(window.HFP_SB&&window.HFP_SB.url)?window.HFP_SB:{}),sbOn=()=>!!(SBC.url&&SBC.key),SBK='hfp-sb-session';
 const REGIONS=['NCR (Metro Manila)','CAR (Cordillera)','Region I (Ilocos)','Region II (Cagayan Valley)','Region III (Central Luzon)','Region IV-A (CALABARZON)','MIMAROPA','Region V (Bicol)','Region VI (Western Visayas)','Region VII (Central Visayas)','Region VIII (Eastern Visayas)','Region IX (Zamboanga Peninsula)','Region X (Northern Mindanao)','Region XI (Davao)','Region XII (SOCCSKSARGEN)','Region XIII (Caraga)','BARMM'];
 let sbS=null,sbP=null,sbLB=null,sbMy=null,sbDU=null,sbBusy=0,sbMsg='',sbPer='week',sbReg='all',sbT=null,sbPt=null,sbLast=0,sbSyncAt=0,sbHash='';
