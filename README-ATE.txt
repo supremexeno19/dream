@@ -18,3 +18,7 @@ NOTES
 - Data stays on the device and browser she uses. Open the site on her phone to use it there.
 - The section is not password protected.
 - Exercise and meal information is general education, not medical advice.
+
+V4.2 (restored): Ate's Corner is back next to Kreslyn Corner (top bar: Ate, Kreslyn).
+Added a "Quick" tab: Micro 2-min, Express 5-min, Full-body 8-min and Power 16-min
+one-go workouts, plus exercise snacks for busy days.
