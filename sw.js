@@ -1,6 +1,6 @@
 /* Handa Fit Pro service worker — update-aware, offline-capable, scoped to /dream/. */
 const CACHE_PREFIX = "handa-fit-pro";
-const CACHE_VERSION = "v9";
+const CACHE_VERSION = "v10";
 const CACHE_NAME = `${CACHE_PREFIX}-${CACHE_VERSION}`;
 const APP_SHELL = [
   "./",

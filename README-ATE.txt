@@ -22,3 +22,10 @@ NOTES
 V4.2 (restored): Ate's Corner is back next to Kreslyn Corner (top bar: Ate, Kreslyn).
 Added a "Quick" tab: Micro 2-min, Express 5-min, Full-body 8-min and Power 16-min
 one-go workouts, plus exercise snacks for busy days.
+
+V4.3: Kreslyn Corner now has moving guides. Every exercise in the Train tab (program days
+and the Exercise library, home and gym) opens with an animated figure that shows the
+movement, a short cue that changes as it moves, and a Watch a video link. Tap a figure
+to pause it. "Animation speed" switches between Normal and Slow. The Debloat tab has
+moving guides for belly breathing, knees to chest, and child's pose. People who prefer
+reduced motion see two still pictures (start and move) instead.
